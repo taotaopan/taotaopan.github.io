@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>FE 学习资料与题库</title>
+<style>
+:root{
+  --bg:#eef1f6; --card:#ffffff; --ink:#17233b; --muted:#5b6b85; --line:#d8e0ec;
+  --accent:#1d4ed8; --accent2:#0f766e; --accent-soft:#e3ebfd; --teal-soft:#dcf2ee;
+  --ok:#15803d; --ok-bg:#e7f6ec; --bad:#b91c1c; --bad-bg:#fdecec; --warn:#b45309; --warn-bg:#fdf3e3;
+  --code-bg:#0f1c33; --code-ink:#dce8fb; --shadow:0 1px 3px rgba(23,35,59,.08),0 8px 24px rgba(23,35,59,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d1420; --card:#16202f; --ink:#e8eef7; --muted:#9db0c9; --line:#2a3a52;
+    --accent:#6ea8ff; --accent2:#2dd4bf; --accent-soft:#1d2f52; --teal-soft:#123a36;
+    --ok:#4ade80; --ok-bg:#123524; --bad:#f87171; --bad-bg:#3d1a1a; --warn:#fbbf24; --warn-bg:#3a2c10;
+    --code-bg:#0a1220; --code-ink:#dce8fb; --shadow:none; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button{min-height:40px;font:inherit;cursor:pointer}
+a{color:var(--accent)}
+.wrap{max-width:1220px;margin:0 auto;padding:0 20px 64px}
+/* header */
+header.hero{background:linear-gradient(120deg,#122a5e,#1d4ed8 55%,#0f766e);color:#fff;border-radius:0 0 20px 20px}
+.hero-in{max-width:1220px;margin:0 auto;padding:34px 20px 26px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+.hero h1{margin:0 0 6px;font-size:clamp(26px,4vw,38px);letter-spacing:.02em}
+.hero p{margin:0;color:#dbe7ff;max-width:640px}
+.count{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:12px 20px;text-align:center;min-width:170px}
+.count b{display:block;font-size:34px;line-height:1.1}
+.count span{font-size:13px;color:#dbe7ff}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero-meta span{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px;font-size:13px}
+/* layout */
+.layout{display:grid;grid-template-columns:210px 1fr;gap:24px;align-items:start;margin-top:24px}
+nav.side{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+nav.side a{display:block;padding:9px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+nav.side a:hover{background:var(--accent-soft)}
+nav.side .nav-h{font-size:12px;color:var(--muted);letter-spacing:.12em;margin:8px 10px 4px}
+main{min-width:0}
+section{scroll-margin-top:18px;margin-bottom:40px}
+h2{font-size:24px;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.plan .card{padding:14px 16px}
+.plan b{color:var(--accent)}
+.plan p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+/* notes */
+.search{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;margin-bottom:14px;min-height:44px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.note h3{margin:0 0 2px;font-size:17px}
+.note .jp{color:var(--accent2);font-size:13px;font-weight:600}
+.note ul{margin:10px 0 0;padding-left:18px}
+.note li{margin:5px 0;font-size:14.5px}
+.note li b{color:var(--accent)}
+.tag{display:inline-block;background:var(--teal-soft);color:var(--accent2);border-radius:6px;padding:0 7px;font-size:12.5px;font-weight:600;white-space:nowrap}
+/* formulas */
+.formulas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.formula h3{margin:0;font-size:16px}
+.formula .f{font-family:ui-monospace,"SF Mono",Consolas,monospace;background:var(--accent-soft);border-radius:8px;padding:9px 12px;margin:10px 0;font-size:15px;overflow-wrap:anywhere}
+.formula p{margin:4px 0;font-size:14px;color:var(--muted)}
+.formula .trap{color:var(--warn);background:var(--warn-bg);border-radius:8px;padding:6px 10px;font-size:13.5px}
+/* quiz */
+.quiz-bar{position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow);margin-bottom:16px}
+.quiz-bar .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.progress{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:14px}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:10px;padding:8px 18px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--accent)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.q .meta{font-size:13px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.q .meta b{color:var(--accent2)}
+.q h3{margin:8px 0 12px;font-size:16.5px;line-height:1.6;font-weight:600}
+.q pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:14px 16px;overflow-x:auto;font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.55;margin:0 0 12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:11px 14px;font-size:15px;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);align-items:center;justify-content:center;font-weight:700;margin-right:8px;font-size:13px;vertical-align:-6px}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default;opacity:.92}
+.explain{display:none;margin-top:12px;border-radius:10px;padding:11px 14px;font-size:14.5px;background:var(--accent-soft)}
+.explain.show{display:block}
+.explain .verdict{font-weight:700}
+.explain .verdict.ok{color:var(--ok)} .explain .verdict.ng{color:var(--bad)}
+.summary{display:none}
+.summary.show{display:block}
+.score-big{font-size:40px;font-weight:800;color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:600}
+.bar-cell{min-width:110px}
+.mini-bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.mini-bar i{display:block;height:100%;background:var(--accent2)}
+.wrong-list li{margin:6px 0;font-size:14.5px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.links a.card{display:block;text-decoration:none;color:var(--ink);padding:16px 18px}
+.links a.card:hover{border-color:var(--accent)}
+.links b{color:var(--accent)}
+.links p{margin:4px 0 0;color:var(--muted);font-size:14px}
+footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 4px}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  nav.side{position:static;display:flex;flex-wrap:wrap;gap:2px;padding:10px}
+  nav.side .nav-h{display:none}
+  nav.side a{padding:8px 10px;font-size:14px}
+  .opts{grid-template-columns:1fr}
+  .quiz-bar{position:static}
+  .notes,.formulas{grid-template-columns:1fr}
+  .hero-in{padding:26px 16px 20px}
+  .wrap{padding:0 14px 48px}
+}
+@media print{
+  nav.side,.quiz-bar .chips,.btn{display:none}
+  .layout{grid-template-columns:1fr}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>FE 基本情報技術者試験<br>学习资料与题库</h1>
+      <p>从 0 到 1 的一页总览：十大领域速记、公式速查、科目 A 60 题、科目 B 12 题，点选项即时判分带解析。中文讲解，日文术语保留原文，方便对照本番题面。</p>
+      <div class="hero-meta">
+        <span>考试：2026 年 12 月 25 日（周五）早上</span>
+        <span>科目 A：60 问 / 90 分钟</span>
+        <span>科目 B：20 问 / 100 分钟</span>
+        <span>合格线：各科 600 / 1000 点</span>
+      </div>
+    </div>
+    <div class="count"><b id="countdown">–</b><span id="countdown-label">距离考试</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="layout">
+<nav class="side" aria-label="页面导航">
+  <div class="nav-h">导航</div>
+  <a href="#plan">考前 9 天安排</a>
+  <a href="#notes">知识点速查</a>
+  <a href="#formulas">公式速查</a>
+  <a href="#quiz-a">科目 A 测验（60 题）</a>
+  <a href="#quiz-b">科目 B 测验（12 题）</a>
+  <a href="#official">IPA 官方题源</a>
+</nav>
+<main>
+
+<section id="plan">
+  <h2>考前安排（12/16 → 12/25）</h2>
+  <p class="lead">今天 12 月 16 日，距考试 9 天。原则：先用本页测验摸清弱项，再回速查补洞，最后两天只看错题和公式。</p>
+  <div class="plan">
+    <div class="card"><b>12/16–17 摸底</b><p>做完科目 A 60 题 + 科目 B 12 题，看分领域正确率，标出最弱的 2–3 个领域。</p></div>
+    <div class="card"><b>12/18–20 补弱项</b><p>按弱项领域重读速查条目，再做 IPA 样题对应部分；计算题每天至少 10 道。</p></div>
+    <div class="card"><b>12/21–22 全真模拟</b><p>用令和 7 / 6 年度公开题限时做：科目 A 90 分钟、科目 B 100 分钟，练节奏。</p></div>
+    <div class="card"><b>12/23 错题重做</b><p>只重做错题和「蒙对」的题，公式速查过一遍，确认每个公式会代入。</p></div>
+    <div class="card"><b>12/24 轻量收尾</b><p>只看公式表和速记，不做新题；备好受験票、身份证件，早睡。</p></div>
+    <div class="card"><b>12/25 早上考试</b><p>提前到考场。科目 A 平均每题 1.5 分钟，不会的先标记跳过；科目 B 先做安全题再啃算法。</p></div>
+  </div>
+</section>
+
+<section id="notes">
+  <h2>知识点速查 · 科目 A 十大领域</h2>
+  <p class="lead">每节是该领域最高频的考点。搜索框可按中文或日文术语过滤（例如输入「稼働率」或「正規化」）。</p>
+  <input class="search" id="note-search" type="search" placeholder="搜索知识点：如 稼働率 / 正規化 / SWOT / 著作権 …" aria-label="搜索知识点">
+  <div class="notes" id="notes-grid">
+
+    <article class="card note"><span class="jp">1 · テクノロジ系</span><h3>基礎理論</h3><ul>
+      <li><b>2 進数・16 進数</b>：16 進数 1 桁 = 2 進数 4 桁。例 0x2F = 0010 1111 = 47。</li>
+      <li><b>2 の補数</b>：負数は「ビット反転 + 1」。8 ビットで表せる範囲は −128〜127。</li>
+      <li><b>論理演算</b>：AND（両方 1 で 1）、OR（どちらか 1 で 1）、XOR（異なると 1）、NOT（反転）。ド・モルガンの法則 NOT(A AND B) = (NOT A) OR (NOT B)。</li>
+      <li><b>浮動小数点</b>：符号・指数部・仮数部。誤差の種類：丸め誤差、桁落ち（近い数の減算）、情報落ち（大きい数 + 小さい数）。</li>
+      <li><b>確率</b>：期待値 = Σ（値 × 確率）。順列 nPr = n!/(n−r)!、組合せ nCr = n!/(r!(n−r)!)。</li>
+      <li><b>データ構造</b>：スタック = LIFO（後入れ先出し）、キュー = FIFO（先入れ先出し）、木構造の走査（前順・中順・後順）。</li>
+      <li><b>計算量</b>：二分探索 O(log n)、線形探索 O(n)、バブルソート O(n²)、クイックソート平均 O(n log n)。</li>
+      <li><b>オートマトン・形式言語</b>：状態遷移図の読み取り、BNF 記法の再帰定義。</li>
+    </ul></article>
+
+    <article class="card note"><span class="jp">2 · テクノロジ系</span><h3>コンピュータシステム</h3><ul>
+      <li><b>CPU</b>：クロック周波数と CPI（1 命令あたりサイクル数）。実行時間 = 命令数 × CPI ÷ クロック周波数。</li>
+      <li><b>キャッシュメモリ</b>：実効アクセス時間 = ヒット率 × キャッシュ時間 + (1−ヒット率) × 主記憶時間。書込み方式ライトスルー / ライトバック。</li>
+      <li><b>RAID</b>：0 = ストライピング（高速・冗長なし）、1 = ミラーリング、5 = パリティ分散（容量 = (台数−1) × 1 台分）、6 = 二重パリティ。</li>
+      <li><b>仮想記憶</b>：ページング方式、ページフォルトで主記憶にページ読込み。スラッシング = ページ入替え多発で性能低下。</li>
+      <li><b>タスク管理</b>：プリエンプティブ（強制切替）とノンプリエンプティブ。スケジューリング：到着順、優先度順、ラウンドロビン。</li>
+      <li><b>稼働率</b>：直列 = 積、並列 = 1 − (1−a)(1−b)。MTBF（平均故障間隔）・MTTR（平均修理時間）。</li>
+      <li><b>入出力</b>：DMA（CPU を介さず転送）、割込み、スプーリング（印刷データ一時保存）。</li>
+    </ul></article>
+
+    <article class="card note"><span class="jp">3 · テクノロジ系</span><h3>技術要素（DB・ネットワーク・セキュリティ）</h3><ul>
+      <li><b>正規化</b>：第 1 = 繰返し排除、第 2 = 部分関数従属排除、第 3 = 推移的関数従属排除。</li>
+      <li><b>SQL</b>：WHERE は行の絞込み、GROUP BY + HAVING は集計後の絞込み。主キー・外部キー、トランザクションの ACID 特性。</li>
+      <li><b>排他制御</b>：ロック方式、デッドロック（互いに資源待ち）。2 相コミットで分散 DB の整合性。</li>
+      <li><b>IP アドレス</b>：/26 ならホスト部 6 ビット → 62 台。プライベート IP：10.x、172.16〜31.x、192.168.x。NAT / DHCP / DNS の役割。</li>
+      <li><b>TCP と UDP</b>：TCP = コネクション型・再送で信頼性、UDP = 高速・動画や DNS 向き。OSI 参照モデル 7 層。</li>
+      <li><b>暗号</b>：共通鍵（AES、高速・鍵配送問題）、公開鍵（RSA、受信者の公開鍵で暗号化）。ハイブリッド暗号が実務標準。</li>
+      <li><b>デジタル署名</b>：送信者の秘密鍵で署名、公開鍵で検証 → 本人性と改ざん検知。ハッシュ関数は一方向。</li>
+      <li><b>攻撃と対策</b>：SQL インジェクション→プレースホルダ、XSS→エスケープ、CSRF→トークン、標的型攻撃→多層防御。</li>
+    </ul></article>
+
+    <article class="card note"><span class="jp">4 · テクノロジ系</span><h3>開発技術</h3><ul>
+      <li><b>開発モデル</b>：ウォーターフォール（要件固定）、アジャイル / スクラム（短い反復）、プロトタイピング、スパイラル。</li>
+      <li><b>テスト</b>：単体→結合→システム→受入。ブラックボックス（仕様基準：同値分割・境界値分析）、ホワイトボックス（内部構造：命令網羅・分岐網羅）。</li>
+      <li><b>UML</b>：クラス図（静的構造）、シーケンス図（時系列のメッセージ）、ユースケース図、状態遷移図、アクティビティ図。</li>
+      <li><b>設計</b>：モジュール分割の独立性（結合度は弱く、凝集度は強く）。DFD、E-R 図。</li>
+      <li><b>レビュー</b>：ウォークスルー（作成者主導）、インスペクション（モデレータ主導・公式）。</li>
+      <li><b>保守</b>：リファクタリング = 外部の振る舞いを変えず内部改善。リグレッションテストで副作用確認。</li>
+      <li><b>見積り</b>：ファンクションポイント法（機能の数と複雑さ）、COCOMO、類推法。</li>
+    </ul></article>
+
+    <article class="card note"><span class="jp">5 · マネジメント系</span><h3>プロジェクトマネジメント</h3><ul>
+      <li><b>WBS</b>：作業を階層分解し管理単位にする。スコープ定義の基礎。</li>
+      <li><b>クリティカルパス</b>：最も長い経路。ここの遅れ = 全体の遅れ。フロート（余裕）が 0。</li>
+      <li><b>PERT</b>：期待工期 = (楽観 + 4×最頻 + 悲観) / 6、標準偏差 = (悲観 − 楽観) / 6。</li>
+      <li><b>EVM（挣值）</b>：PV 計画、EV 出来高、AC 実コスト。CPI = EV/AC、SPI = EV/PV。1 未満は悪い。</li>
+      <li><b>リスク対応</b>：回避・転嫁（保険・外注）・軽減・受容。リスク登録簿で管理。</li>
+      <li><b>品質管理</b>：QC 七つ道具（パレート図、特性要因図、管理図、ヒストグラム、散布図、チェックシート、層別）。</li>
+      <li><b>調達・契約</b>：請負（成果物責任）、準委任（業務遂行）、派遣（指揮命令は派遣先）。</li>
+    </ul></article>
+
+    <article class="card note"><span class="jp">6 · マネジメント系</span><h3>サービスマネジメント</h3><ul>
+      <li><b>SLA</b>：サービスレベル合意書。稼働率・応答時間などの目標値を顧客と合意。</li>
+      <li><b>インシデント管理</b>：目的は早期復旧。根本原因追究は問題管理の仕事。</li>
+      <li><b>問題管理</b>：根本原因を特定し再発防止。既知のエラーとして記録。</li>
+      <li><b>変更管理</b>：変更のリスク評価・承認・スケジュール調整。緊急変更の手続きも用意。</li>
+      <li><b>構成管理</b>：CI（構成アイテム）とその関係を CMDB で一元管理。</li>
+      <li><b>サービスデスク</b>：利用者との単一窓口（SPOC）。ファーストコール解決率が指標。</li>
+      <li><b>可用性管理</b>：MTBF・MTTR から稼働率を管理。容量管理、継続性管理（災害対策）も頻出。</li>
+    </ul></article>
+
+    <article class="card note"><span class="jp">7 · ストラテジ系</span><h3>企業活動</h3><ul>
+      <li><b>損益分岐点</b>：固定費 ÷ (販売価格 − 変動費) = 必要販売数量。限界利益 = 売上 − 変動費。</li>
+      <li><b>財務指標</b>：ROA = 利益 ÷ 総資産、ROE = 利益 ÷ 自己資本、流動比率 = 流動資産 ÷ 流動負債。</li>
+      <li><b>ABC 分析</b>：売上構成比で A/B/C ランク分けし重点管理（パレートの法則）。</li>
+      <li><b>OR・IE</b>：線形計画法（制約下の最適化）、待ち行列理論、シミュレーション。</li>
+      <li><b>マーケティング</b>：4P（Product・Price・Place・Promotion）、セグメンテーション、CRM。</li>
+      <li><b>生産管理</b>：MRP（資材所要量計画）、JIT（必要なものを必要なときに）、かんばん方式。</li>
+      <li><b>組織</b>：職能別・事業部制・マトリクス組織。PDCA サイクル。</li>
+    </ul></article>
+
+    <article class="card note"><span class="jp">8 · ストラテジ系</span><h3>経営戦略</h3><ul>
+      <li><b>SWOT 分析</b>：内部 = 強み・弱み、外部 = 機会・脅威。クロス SWOT で戦略立案。</li>
+      <li><b>PPM</b>：市場成長率 × 相対シェア → 花形・金のなる木・問題児・負け犬。</li>
+      <li><b>ポーターの競争戦略</b>：コストリーダーシップ、差別化、集中戦略。</li>
+      <li><b>3C 分析</b>：Customer（顧客）、Competitor（競合）、Company（自社）。</li>
+      <li><b>バリューチェーン</b>：主活動（購買物流・製造・出荷物流・販売・サービス）と支援活動。</li>
+      <li><b>コアコンピタンス</b>：競合が模倣困難な中核能力。M&amp;A、アライアンス、ブルーオーシャン戦略。</li>
+      <li><b>経営指標</b>：BSC（バランスト・スコアカード）4 視点：財務・顧客・業務プロセス・学習と成長。</li>
+    </ul></article>
+
+    <article class="card note"><span class="jp">9 · ストラテジ系</span><h3>システム戦略</h3><ul>
+      <li><b>EA</b>：エンタープライズアーキテクチャ。組織全体を 4 層（ビジネス・データ・アプリケーション・テクノロジ）で全体最適。</li>
+      <li><b>BPR</b>：業務プロセスを抜本的に再設計。BPM は継続的改善。</li>
+      <li><b>基幹系システム</b>：ERP（統合基幹）、SCM（供給連鎖）、CRM（顧客関係）、SFA（営業支援）。</li>
+      <li><b>IT 投資評価</b>：ROI = 利益 ÷ 投資額、回収期間法、NPV（正味現在価値）。</li>
+      <li><b>調達</b>：RFP（提案依頼書）→ 提案評価 → 契約。SLA を契約に明記。</li>
+      <li><b>DX・新技術</b>：AI / IoT / クラウド活用によるビジネスモデル変革。SoR（記録系）と SoE（顧客接点系）。</li>
+      <li><b>情報セキュリティ方針</b>：ISMS（ISO/IEC 27001）、リスクアセスメント、内部統制。</li>
+    </ul></article>
+
+    <article class="card note"><span class="jp">10 · ストラテジ系</span><h3>法務</h3><ul>
+      <li><b>著作権法</b>：プログラムは著作物として保護。ただしプログラム言語・規約・解法（アルゴリズム）は保護対象外。</li>
+      <li><b>特許法</b>：新規性・進歩性が必要、存続期間は出願から 20 年。先願主義。</li>
+      <li><b>個人情報保護法</b>：要配慮個人情報（病歴・信条など）は原則本人の同意が必要。漏えい時は報告義務。</li>
+      <li><b>不正アクセス禁止法</b>：他人の ID・パスワードの無断使用、セキュリティホール攻撃を禁止。</li>
+      <li><b>労働関連</b>：派遣は指揮命令が派遣先、請負は注文者から独立。偽装請負に注意。</li>
+      <li><b>電子署名法</b>：本人の電子署名があれば、本人作成・改ざんなしと推定。</li>
+      <li><b>その他</b>：商標法（ブランド保護）、不正競争防止法（営業秘密）、下請法、PL 法（製造物責任）。</li>
+    </ul></article>
+
+  </div>
+  <p class="lead" id="note-empty" style="display:none;margin-top:12px">没有匹配的知识点，换个关键词试试。</p>
+</section>
+
+<section id="formulas">
+  <h2>公式速查</h2>
+  <p class="lead">科目 A 计算题的全部家当。每条带易错提醒，考前一天只看这一节也够。</p>
+  <div class="formulas">
+    <article class="card formula"><h3>期望值 · 期待値</h3><div class="f">E = Σ (値 × 確率)</div><p>各结果的值乘概率再求和。概率之和必须为 1。</p><p class="trap">易错：把「最可能的值」当期望值。期望值可以不是任何实际结果。</p></article>
+    <article class="card formula"><h3>方差与标准差 · 分散・標準偏差</h3><div class="f">分散 = E[X²] − (E[X])² ／ 標準偏差 = √分散</div><p>先算平方的期望，再减期望的平方。</p><p class="trap">易错：标准差别忘开根号；PERT 的标准差公式不同（见下）。</p></article>
+    <article class="card formula"><h3>M/M/1 排队 · 待ち行列</h3><div class="f">利用率 ρ = λ/μ ／ 平均応答時間 = 1/(μ−λ) ／ 平均待ち時間 = ρ/(μ−λ)</div><p>λ = 到达率，μ = 服务率。系统内平均人数 = ρ/(1−ρ)。</p><p class="trap">易错：ρ ≥ 1 时队列无限增长；分清「待ち時間」与含服务的「応答時間」。</p></article>
+    <article class="card formula"><h3>盈亏平衡点 · 損益分岐点</h3><div class="f">数量 = 固定費 ÷ (販売価格 − 変動費) ／ 売上高 = 固定費 ÷ (1 − 変動費率)</div><p>分母是单位边际利润（限界利益）。</p><p class="trap">易错：変動費率 = 変動費 ÷ 売上高，不要和单位变动费混用。</p></article>
+    <article class="card formula"><h3>功能点法 · ファンクションポイント法</h3><div class="f">FP = 未調整 FP × 調整係数 ／ 工数 = FP ÷ 生産性</div><p>按输入・输出・查询・内部文件・外部接口五类功能计数。</p><p class="trap">易错：生产性单位是 FP/人月，求人月用除法不是乘法。</p></article>
+    <article class="card formula"><h3>关键路径 · クリティカルパス</h3><div class="f">最長経路の合計日数 = 最短完了日数</div><p>逐条路径求和取最大；该路径上作业浮动时间为 0。</p><p class="trap">易错：不是作业个数最多的路径，是总工期最长的路径。</p></article>
+    <article class="card formula"><h3>PERT 三点估算</h3><div class="f">期待工期 = (楽観 + 4×最頻 + 悲観)/6 ／ 標準偏差 = (悲観 − 楽観)/6</div><p>最频值权重是 4。±1σ 内完成概率约 68%，±2σ 约 95%。</p><p class="trap">易错：分母都是 6；标准差分子是悲观减乐观，不要写反。</p></article>
+    <article class="card formula"><h3>挣值管理 · EVM</h3><div class="f">CV = EV−AC ／ SV = EV−PV ／ CPI = EV/AC ／ SPI = EV/PV</div><p>PV 计划值、EV 挣值、AC 实际成本。CPI/SPI &lt; 1 为超支/滞后。</p><p class="trap">易错：分子永远是 EV。CV 为负 = 超支，SV 为负 = 进度落后。</p></article>
+    <article class="card formula"><h3>EAC / ETC 完工预测</h3><div class="f">EAC = BAC ÷ CPI ／ ETC = EAC − AC</div><p>BAC = 完工预算。若后续按计划效率：EAC = AC + (BAC − EV)。</p><p class="trap">易错：题目给哪种假设用哪种公式；ETC 是「剩余」成本。</p></article>
+    <article class="card formula"><h3>可用度 · 稼働率</h3><div class="f">稼働率 = MTBF ÷ (MTBF + MTTR) ／ 直列 = a×b ／ 並列 = 1−(1−a)(1−b)</div><p>MTBF 平均无故障时间，MTTR 平均修复时间。</p><p class="trap">易错：并联别直接相加；串联越多可用度越低。</p></article>
+    <article class="card formula"><h3>RAID 容量</h3><div class="f">RAID5 = (台数−1) × 1台容量 ／ RAID6 = (台数−2) × 1台 ／ RAID1 = 1台分</div><p>RAID0 容量全用但无冗余；RAID10 是镜像+条带。</p><p class="trap">易错：RAID5 最少 3 台，RAID6 最少 4 台。</p></article>
+    <article class="card formula"><h3>传输时间 · 転送時間</h3><div class="f">時間 = データ量(bit) ÷ 実効速度(bps) ／ 実効速度 = 回線速度 × 伝送効率</div><p>先把字节换成比特（×8），再除以有效速度。</p><p class="trap">易错：MB 与 Mbps 混淆；伝送効率别漏乘。</p></article>
+    <article class="card formula"><h3>采样定理 · サンプリング定理</h3><div class="f">サンプリング周波数 ≥ 最高周波数 × 2</div><p>CD 是 44.1kHz 采样（可听上限约 20kHz）。量化位数决定精度。</p><p class="trap">易错：数据量 = 采样频率 × 量化 bit 数 × 声道数 × 秒数。</p></article>
+    <article class="card formula"><h3>单位换算</h3><div class="f">1 byte = 8 bit ／ 1 KB = 10³ B（通信）・2¹⁰ B（記憶容量の慣習）</div><p>FE 计算题通常按 1k = 10³、1M = 10⁶ 处理速度与容量。</p><p class="trap">易错：题面给 1MB = 10⁶ バイト时按题面，不要自作主张用 2²⁰。</p></article>
+    <article class="card formula"><h3>CPU 执行时间</h3><div class="f">実行時間 = 命令数 × CPI ÷ クロック周波数</div><p>MIPS = 命令数 ÷ 実行時間 ÷ 10⁶。</p><p class="trap">易错：GHz = 10⁹ Hz，先统一数量级再算。</p></article>
+    <article class="card formula"><h3>缓存平均访问时间</h3><div class="f">実効時間 = ヒット率×キャッシュ時間 + (1−ヒット率)×主記憶時間</div><p>命中率越高越接近缓存速度。</p><p class="trap">易错：未命中时若要先查缓存再访主存，题目会明说，按题面加。</p></article>
+  </div>
+</section>
+
+<section id="quiz-a">
+  <h2>科目 A 测验 · 60 题</h2>
+  <p class="lead">原创题，覆盖十大领域（每领域 6 题，含 12 道计算题）。点选项立即判分并显示解析；答完全部后出总分、分领域正确率和错题清单。可用上方按钮按领域或只看错题筛选。</p>
+  <div id="quiz-a-root"></div>
+</section>
+
+<section id="quiz-b">
+  <h2>科目 B 测验 · 12 题</h2>
+  <p class="lead">伪代码追踪 8 题（循环 / 数组 / 栈与队列 / 二分查找 / 链表 / 递归）+ 信息安全 4 题。本番科目 B 是 20 问 / 100 分钟，算法题先在草稿纸上逐行追踪变量再选。</p>
+  <div id="quiz-b-root"></div>
+</section>
+
+<section id="official">
+  <h2>IPA 官方题源</h2>
+  <p class="lead">本页题目为原创练习；考前务必再过一遍官方样题和公开题，熟悉本番的出题口吻。</p>
+  <div class="links">
+    <a class="card" href="https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf" target="_blank" rel="noopener"><b>样题 科目 A 问题册（PDF）</b><p>IPA 官方サンプル問題 60 问</p></a>
+    <a class="card" href="https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_ans.pdf" target="_blank" rel="noopener"><b>样题 科目 A 解答例（PDF）</b><p>官方答案，做完再对</p></a>
+    <a class="card" href="https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_b_set_sample_qs.pdf" target="_blank" rel="noopener"><b>样题 科目 B 问题册（PDF）</b><p>IPA 官方サンプル問題 20 问，含拟似言語仕様</p></a>
+    <a class="card" href="https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_b_set_sample_ans.pdf" target="_blank" rel="noopener"><b>样题 科目 B 解答例（PDF）</b><p>官方答案与配点</p></a>
+    <a class="card" href="https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/2026r08.html" target="_blank" rel="noopener"><b>公开问题 令和 8 年度</b><p>IPA 公開問題ページ</p></a>
+    <a class="card" href="https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/2025r07.html" target="_blank" rel="noopener"><b>公开问题 令和 7 年度</b><p>IPA 公開問題ページ</p></a>
+    <a class="card" href="https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/2024r06.html" target="_blank" rel="noopener"><b>公开问题 令和 6 年度</b><p>IPA 公開問題ページ</p></a>
+  </div>
+</section>
+
+<footer>FE 学习资料与题库 · 考试 2026 年 12 月 25 日早上 · 题目为原创练习，官方题源见上方 IPA 链接</footer>
+</main>
+</div>
+</div>
+
+<script>
+// ---------- countdown ----------
+(function(){
+  var exam = new Date(2026, 11, 25); // 2026-12-25
+  var now = new Date(); var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var days = Math.round((exam - today) / 86400000);
+  var el = document.getElementById('countdown'), lab = document.getElementById('countdown-label');
+  if (days > 0) { el.textContent = 'あと ' + days + ' 日'; lab.textContent = '距 12/25 早上考试还有 ' + days + ' 天'; }
+  else if (days === 0) { el.textContent = '本日'; lab.textContent = '今天考试，加油！'; }
+  else { el.textContent = '終了'; lab.textContent = '考试日已过'; }
+})();
+
+// ---------- notes search ----------
+(function(){
+  var input = document.getElementById('note-search');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#notes-grid .note'));
+  var empty = document.getElementById('note-empty');
+  input.addEventListener('input', function(){
+    var q = input.value.trim().toLowerCase(); var shown = 0;
+    cards.forEach(function(c){
+      var hit = !q || c.textContent.toLowerCase().indexOf(q) !== -1;
+      c.style.display = hit ? '' : 'none'; if (hit) shown++;
+    });
+    empty.style.display = shown ? 'none' : 'block';
+  });
+})();
+
+// ---------- question data (original questions) ----------
+// d: domain, q: question, c: optional code, o: options, a: correct index, e: explanation
+var QA = [
+// 基礎理論
+{d:'基礎理論',q:'2 進数 101101 を 10 進数で表すとどれか。',o:['43','45','47','53'],a:1,e:'32+8+4+1=45。各桁の重みは 32,16,8,4,2,1 で、1 が立っている桁だけ足す。'},
+{d:'基礎理論',q:'8 ビットの 2 の補数表現で −5 を表すビット列はどれか。',o:['10000101','11111010','11111011','00000101'],a:2,e:'5 = 00000101 → ビット反転 11111010 → +1 して 11111011。「反転して 1 を足す」が 2 の補数。'},
+{d:'基礎理論',q:'A=1、B=0 のとき、論理式 (A AND B) OR (NOT B) の値はどれか。',o:['0','1','A と同じ','B と同じ'],a:1,e:'A AND B = 0、NOT B = 1、0 OR 1 = 1。'},
+{d:'基礎理論',q:'5 人の中から 3 人を選んで一列に並べる方法は何通りか。',o:['10 通り','20 通り','60 通り','125 通り'],a:2,e:'順列 ₅P₃ = 5×4×3 = 60 通り。「並べる」ので順序が区別される。'},
+{d:'基礎理論',q:'サイコロを 2 回振って出た目の合計が 7 になる確率はどれか。',o:['1/12','1/6','5/36','7/36'],a:1,e:'合計 7 の組合せは (1,6)(2,5)(3,4)(4,3)(5,2)(6,1) の 6 通り。全 36 通りなので 6/36 = 1/6。'},
+{d:'基礎理論',q:'空のスタックに 1, 2, 3 の順でプッシュし、1 回ポップした後 4 をプッシュし、もう 1 回ポップした。2 回目のポップで取り出される値はどれか。',o:['1','2','3','4'],a:3,e:'スタックは LIFO。1 回目のポップで 3 が出て、4 を積むので 2 回目は 4。'},
+// コンピュータシステム
+{d:'コンピュータシステム',q:'クロック周波数 2 GHz の CPU で、CPI（1 命令あたりの平均サイクル数）が 2 のとき、10 億命令の実行時間はどれか。',o:['0.5 秒','1 秒','2 秒','4 秒'],a:1,e:'必要サイクル数 = 10⁹ × 2 = 2×10⁹。2 GHz = 2×10⁹ サイクル/秒なので 1 秒。'},
+{d:'コンピュータシステム',q:'キャッシュメモリのアクセス時間が 10 ns、主記憶が 100 ns、ヒット率が 90% のとき、実効アクセス時間はどれか。',o:['10 ns','19 ns','55 ns','91 ns'],a:1,e:'0.9×10 + 0.1×100 = 9 + 10 = 19 ns。'},
+{d:'コンピュータシステム',q:'2 TB のディスク 4 台で RAID5 を構成したとき、実効容量はどれか。',o:['2 TB','4 TB','6 TB','8 TB'],a:2,e:'RAID5 はパリティ 1 台分を差し引く。(4−1)×2 TB = 6 TB。'},
+{d:'コンピュータシステム',q:'仮想記憶のページング方式で、アクセスしたページが主記憶にないときに発生する割込みはどれか。',o:['ページフォルト','スラッシング','スプーリング','デッドロック'],a:0,e:'ページフォルトが発生し、補助記憶からページを読み込む。スラッシングは入替え多発による性能低下の状態。'},
+{d:'コンピュータシステム',q:'稼働率 0.9 の装置を 2 台直列に接続したシステム全体の稼働率はどれか。',o:['0.81','0.9','0.95','0.99'],a:0,e:'直列は両方動いて初めて稼働するので積：0.9×0.9 = 0.81。並列なら 1−0.1×0.1 = 0.99。'},
+{d:'コンピュータシステム',q:'MTBF が 900 時間、MTTR が 100 時間のシステムの稼働率はどれか。',o:['0.8','0.9','0.95','0.99'],a:1,e:'稼働率 = MTBF/(MTBF+MTTR) = 900/1000 = 0.9。'},
+// 技術要素
+{d:'技術要素',q:'関係データベースの正規化で、部分関数従属を排除して得られるのはどれか。',o:['第 1 正規形','第 2 正規形','第 3 正規形','非正規形'],a:1,e:'第 1 = 繰返し排除、第 2 = 部分関数従属排除、第 3 = 推移的関数従属排除。'},
+{d:'技術要素',q:'SQL で、GROUP BY で集計した結果に対して条件で絞り込むときに使う句はどれか。',o:['WHERE','HAVING','ORDER BY','DISTINCT'],a:1,e:'WHERE は集計前の行の絞込み、HAVING は集計後のグループの絞込み。'},
+{d:'技術要素',q:'IPv4 ネットワーク 192.168.1.0/26 で、ホストに割り当て可能な IP アドレスの数はどれか。',o:['30','62','126','254'],a:1,e:'ホスト部は 32−26 = 6 ビット → 2⁶ = 64。ネットワークアドレスとブロードキャストを除いて 62。'},
+{d:'技術要素',q:'TCP の特徴として適切なものはどれか。',o:['コネクションレス型で高速だが信頼性は保証しない','再送制御によりデータの到達と順序を保証する','動画配信のリアルタイム性に特化している','IP アドレスを自動で割り当てる'],a:1,e:'TCP はコネクション型で再送・順序制御を行う。コネクションレスで高速なのは UDP、IP 自動割当ては DHCP。'},
+{d:'技術要素',q:'公開鍵暗号方式で、受信者だけが復号できるように暗号化する方法はどれか。',o:['送信者の秘密鍵で暗号化する','送信者の公開鍵で暗号化する','受信者の公開鍵で暗号化する','受信者の秘密鍵で暗号化する'],a:2,e:'受信者の公開鍵で暗号化すれば、対になる受信者の秘密鍵でしか復号できない。送信者の秘密鍵を使うのはデジタル署名。'},
+{d:'技術要素',q:'ハッシュ関数の性質として適切なものはどれか。',o:['暗号化したデータを元のデータに戻せる','入力が少しでも変わると出力が大きく変わる','出力から入力を推測するのが容易である','鍵を使ってデータを暗号化する'],a:1,e:'ハッシュは一方向性と改ざん検知が本質。復号はできず、鍵も使わない。'},
+// 開発技術
+{d:'開発技術',q:'要件の変更が頻繁に発生することが予想される開発に最も適したモデルはどれか。',o:['ウォーターフォールモデル','アジャイル開発','V 字モデル','一括移行モデル'],a:1,e:'アジャイルは短い反復で動くソフトウェアを作り、変更を取り込む。要件固定ならウォーターフォール。'},
+{d:'開発技術',q:'ブラックボックステストの説明として適切なものはどれか。',o:['プログラムの内部構造に基づいてテストケースを作る','仕様に基づいて入力と出力の関係を検証する','命令網羅率 100% を目標にする','ソースコードのレビューを行う'],a:1,e:'ブラックボックスは仕様基準（同値分割・境界値分析）。内部構造を見るのはホワイトボックス。'},
+{d:'開発技術',q:'モジュール間のインタフェースやデータの受け渡しを検証するテストはどれか。',o:['単体テスト','結合テスト','受入テスト','運用テスト'],a:1,e:'結合テストはモジュール同士をつないだときの不整合を検出する。単体はモジュール単独、受入は利用者視点。'},
+{d:'開発技術',q:'UML で、オブジェクト間のメッセージのやり取りを時系列に表す図はどれか。',o:['クラス図','ユースケース図','シーケンス図','状態遷移図'],a:2,e:'シーケンス図は時間軸に沿ってメッセージの順序を示す。クラス図は静的構造。'},
+{d:'開発技術',q:'リファクタリングの説明として適切なものはどれか。',o:['機能を追加してシステムを拡張する','外部から見た振る舞いを変えずに内部構造を改善する','障害の原因を特定して修正する','古いシステムを新しい環境へ移行する'],a:1,e:'リファクタリングは振る舞い不変・内部改善。実施後はリグレッションテストで副作用を確認する。'},
+{d:'開発技術',q:'整列済みの配列に対する二分探索の計算量（オーダ）はどれか。',o:['O(1)','O(log n)','O(n)','O(n²)'],a:1,e:'1 回の比較で範囲が半分になるので O(log n)。線形探索は O(n)。'},
+// プロジェクトマネジメント
+{d:'プロジェクトマネジメント',q:'クリティカルパスの説明として適切なものはどれか。',o:['作業の数が最も多い経路','最も工期が長く、遅れると全体が遅れる経路','余裕時間（フロート）が最も大きい経路','コストが最もかかる経路'],a:1,e:'クリティカルパスは最長経路でフロートが 0。ここの遅延はプロジェクト全体の遅延に直結する。'},
+{d:'プロジェクトマネジメント',q:'PERT で、楽観値 2 日、最頻値 5 日、悲観値 14 日の作業の期待工期はどれか。',o:['5 日','6 日','7 日','8 日'],a:1,e:'(2 + 4×5 + 14)/6 = 36/6 = 6 日。最頻値の重みは 4。'},
+{d:'プロジェクトマネジメント',q:'EVM で PV = 100、EV = 80、AC = 90 のとき、CPI はどれか。',o:['0.80','0.89','1.13','1.25'],a:1,e:'CPI = EV/AC = 80/90 ≒ 0.89。1 未満なのでコスト超過。SPI = EV/PV = 0.8。'},
+{d:'プロジェクトマネジメント',q:'完成時総予算 BAC が 1,000 万円、CPI が 0.8 のとき、完成時総コスト見積り EAC（現在の効率が続く前提）はどれか。',o:['800 万円','1,000 万円','1,200 万円','1,250 万円'],a:3,e:'EAC = BAC/CPI = 1,000/0.8 = 1,250 万円。'},
+{d:'プロジェクトマネジメント',q:'WBS の目的として適切なものはどれか。',o:['作業を階層的に分解し、管理可能な単位にすること','作業の順序関係をネットワーク図で表すこと','要員のスキルを評価すること','成果物の品質基準を定めること'],a:0,e:'WBS（Work Breakdown Structure）は作業分解。順序関係を表すのはアローダイアグラム等。'},
+{d:'プロジェクトマネジメント',q:'リスク対応のうち、保険に加入して損失の影響を第三者に移す方法はどれか。',o:['回避','転嫁','軽減','受容'],a:1,e:'転嫁は保険や外注で影響を移す。回避は計画変更でリスク自体をなくす、軽減は発生確率や影響を下げる。'},
+// サービスマネジメント
+{d:'サービスマネジメント',q:'SLA の説明として適切なものはどれか。',o:['サービス提供者と顧客の間で合意したサービスレベルの目標値','システム障害時の復旧手順書','利用者からの問合せ記録','ソフトウェアのライセンス契約'],a:0,e:'SLA（Service Level Agreement）は稼働率や応答時間などの目標を合意したもの。'},
+{d:'サービスマネジメント',q:'インシデント管理の主目的はどれか。',o:['根本原因を特定して再発を防止すること','サービスをできるだけ早く復旧すること','変更のリスクを評価して承認すること','構成アイテムの情報を正確に保つこと'],a:1,e:'インシデント管理は早期復旧が目的。根本原因追究と再発防止は問題管理。'},
+{d:'サービスマネジメント',q:'問題管理の活動として適切なものはどれか。',o:['問合せへの一次回答','根本原因の特定と既知のエラーの記録','パスワードの再発行','定期メンテナンスの実施'],a:1,e:'問題管理はインシデントの根本原因を突き止め、既知のエラーとして記録し再発を防ぐ。'},
+{d:'サービスマネジメント',q:'変更管理で実施することとして適切なものはどれか。',o:['変更の影響とリスクを評価し、承認を得てから実施する','変更をすべて自動で本番環境に反映する','障害発生時に根本原因を調査する','サービスレベルの目標値を設定する'],a:0,e:'変更管理は評価・承認・スケジュール調整を行い、変更による障害を防ぐ。'},
+{d:'サービスマネジメント',q:'サービスデスクの役割として適切なものはどれか。',o:['開発部門への仕様変更依頼の窓口','利用者との単一の窓口（SPOC）として問合せを受け付ける','経営層への業績報告','ベンダとの契約交渉'],a:1,e:'サービスデスクは Single Point of Contact。利用者の問合せを一元的に受ける。'},
+{d:'サービスマネジメント',q:'構成管理で、ハードウェアやソフトウェアなどの構成アイテムとその関係を記録するデータベースはどれか。',o:['CMDB','RDBMS','DWH','LDAP'],a:0,e:'CMDB（構成管理データベース）に CI とその関係を記録し、変更・障害対応に活用する。'},
+// 企業活動
+{d:'企業活動',q:'販売価格 5,000 円、1 個あたり変動費 3,000 円、固定費 600 万円の製品の損益分岐点販売数量はどれか。',o:['1,200 個','2,000 個','3,000 個','6,000 個'],a:2,e:'固定費 ÷ (価格 − 変動費) = 6,000,000 ÷ 2,000 = 3,000 個。'},
+{d:'企業活動',q:'ROA（総資産利益率）の計算式はどれか。',o:['利益 ÷ 自己資本','利益 ÷ 総資産','売上高 ÷ 総資産','自己資本 ÷ 総資産'],a:1,e:'ROA = 利益/総資産。利益/自己資本は ROE、自己資本/総資産は自己資本比率。'},
+{d:'企業活動',q:'流動資産 200 万円、流動負債 100 万円の企業の流動比率はどれか。',o:['50%','100%','150%','200%'],a:3,e:'流動比率 = 流動資産/流動負債 = 200/100 = 200%。短期の支払能力を示す。'},
+{d:'企業活動',q:'ABC 分析の説明として適切なものはどれか。',o:['売上構成比などにより品目を A・B・C にランク分けして重点管理する','作業を分解して工程を管理する','競合他社と比較して自社の位置を分析する','財務諸表から経営指標を算出する'],a:0,e:'ABC 分析はパレートの法則に基づき、重要度の高い A ランクを重点管理する。'},
+{d:'企業活動',q:'QC 七つ道具のうち、不良の発生件数を要因別に多い順に並べ、累積比率を折れ線で表す図はどれか。',o:['特性要因図','パレート図','管理図','散布図'],a:1,e:'パレート図は重点要因の把握に使う。特性要因図は魚の骨図、管理図は工程の安定監視。'},
+{d:'企業活動',q:'限られた資源の下で利益を最大化する生産計画を求める手法はどれか。',o:['線形計画法','回帰分析','クラスタ分析','待ち行列理論'],a:0,e:'線形計画法（LP）は制約条件の下で目的関数を最適化する OR 手法。'},
+// 経営戦略
+{d:'経営戦略',q:'SWOT 分析で、外部環境に分類される要素の組合せはどれか。',o:['強みと弱み','機会と脅威','強みと機会','弱みと脅威'],a:1,e:'内部環境 = 強み（Strength）・弱み（Weakness）、外部環境 = 機会（Opportunity）・脅威（Threat）。'},
+{d:'経営戦略',q:'PPM（プロダクト・ポートフォリオ・マネジメント）で、市場成長率が高く相対シェアも高い事業はどれか。',o:['花形','金のなる木','問題児','負け犬'],a:0,e:'高成長・高シェアは花形。低成長・高シェアが金のなる木、高成長・低シェアが問題児。'},
+{d:'経営戦略',q:'ポーターの競争戦略に含まれないものはどれか。',o:['コストリーダーシップ戦略','差別化戦略','集中戦略','多角化戦略'],a:3,e:'ポーターの 3 戦略はコストリーダーシップ・差別化・集中。多角化は成長戦略の分類。'},
+{d:'経営戦略',q:'3C 分析の 3 つの要素はどれか。',o:['顧客・競合・自社','価格・品質・納期','人・物・金','製品・市場・技術'],a:0,e:'Customer（顧客）、Competitor（競合）、Company（自社）。'},
+{d:'経営戦略',q:'バリューチェーンにおける主活動に分類されるものはどれか。',o:['人事・労務管理','技術開発','製造','全般管理'],a:2,e:'主活動は購買物流・製造・出荷物流・販売・サービス。人事や技術開発は支援活動。'},
+{d:'経営戦略',q:'コアコンピタンスの説明として適切なものはどれか。',o:['競合他社が模倣しにくい、企業の核となる能力','短期的な価格競争力','外部から調達した汎用的な技術','財務諸表上の優位性'],a:0,e:'コアコンピタンスは顧客価値につながり、模倣困難で、他市場へ展開できる中核能力。'},
+// システム戦略
+{d:'システム戦略',q:'EA（エンタープライズアーキテクチャ）の目的として適切なものはどれか。',o:['部門ごとに最適なシステムを個別に導入すること','組織全体の業務とシステムを俯瞰して全体最適を図ること','最新技術をいち早く試すこと','システム開発をすべて外注すること'],a:1,e:'EA はビジネス・データ・アプリケーション・テクノロジの 4 層で全体像を描き、全体最適を目指す。'},
+{d:'システム戦略',q:'BPR の説明として適切なものはどれか。',o:['既存の業務手順を少しずつ改善すること','業務プロセスを抜本的に見直して再設計すること','業務を外部業者に委託すること','情報システムの保守を効率化すること'],a:1,e:'BPR（Business Process Re-engineering）は抜本的再設計。継続的改善は BPM。'},
+{d:'システム戦略',q:'企業の基幹業務（会計・人事・生産・販売など）を統合して管理するシステムはどれか。',o:['CRM','SCM','ERP','SFA'],a:2,e:'ERP は基幹業務の統合。CRM は顧客関係、SCM は供給連鎖、SFA は営業支援。'},
+{d:'システム戦略',q:'原材料の調達から製品の配送まで、供給連鎖全体を最適化する考え方はどれか。',o:['CRM','SCM','ERP','BSC'],a:1,e:'SCM（Supply Chain Management）は調達・生産・物流・販売を横断して在庫やリードタイムを最適化する。'},
+{d:'システム戦略',q:'IT 投資の評価で、投資額 500 万円、年間利益 100 万円のときの ROI はどれか。',o:['5%','10%','20%','50%'],a:2,e:'ROI = 利益 ÷ 投資額 = 100 ÷ 500 = 20%。'},
+{d:'システム戦略',q:'システム調達において、ベンダに提案を求めるために提示する文書はどれか。',o:['RFP','SLA','WBS','CMDB'],a:0,e:'RFP（提案依頼書）に要件や条件を明記してベンダから提案を受ける。'},
+// 法務
+{d:'法務',q:'著作権法で保護の対象となるものはどれか。',o:['プログラム言語','アルゴリズム（解法）','プログラムのソースコード','通信プロトコルの規約'],a:2,e:'プログラムは著作物として保護されるが、言語・規約・解法は保護対象外と明記されている。'},
+{d:'法務',q:'特許権の存続期間は原則として出願日から何年か。',o:['10 年','15 年','20 年','30 年'],a:2,e:'特許権は出願日から 20 年。実用新案は 10 年、意匠は 25 年と区別する。'},
+{d:'法務',q:'個人情報保護法における要配慮個人情報の取扱いとして適切なものはどれか。',o:['本人の同意なく自由に取得できる','原則として本人の同意を得て取得しなければならない','匿名化すれば同意は不要だが取得自体は禁止','公表されているものは制限なく利用できる'],a:1,e:'病歴・信条などの要配慮個人情報は、原則本人の同意なしに取得できない。'},
+{d:'法務',q:'不正アクセス禁止法で禁止されている行為はどれか。',o:['自分の ID とパスワードでログインすること','他人の ID とパスワードを無断で使ってログインすること','パスワードを定期的に変更すること','二要素認証を設定すること'],a:1,e:'他人の識別符号の無断使用やセキュリティホールを突いた侵入が禁止される。'},
+{d:'法務',q:'労働者派遣と請負の違いとして適切なものはどれか。',o:['派遣では指揮命令を派遣先が行い、請負では注文者が作業者に直接指揮命令しない','請負では指揮命令を注文者が行う','派遣では成果物に対する責任を派遣元が負う','両者に実質的な違いはない'],a:0,e:'派遣は指揮命令が派遣先、請負は成果物の完成が目的で作業者への直接指揮はできない（偽装請負に注意）。'},
+{d:'法務',q:'電子署名法により、本人の電子署名が付された電子文書について推定されることはどれか。',o:['内容が法的に正しいこと','本人が作成し、改ざんされていないこと','第三者への開示が許可されていること','保存期間が無期限であること'],a:1,e:'電子署名により本人性と非改ざんが推定される。内容の正しさまで保証するものではない。'}
+];
+
+var QB = [
+{d:'科目B・アルゴリズム',q:'次の手続きを実行したとき、表示される値はどれか。',
+c:'整数型: s ← 0\nfor (i を 1 から 5 まで 1 ずつ増やす)\n s ← s + i\nendfor\ns を表示する',
+o:['10','14','15','16'],a:2,e:'s は 0→1→3→6→10→15。1 から 5 の合計は 15。'},
+{d:'科目B・アルゴリズム',q:'配列 A = {3, 7, 2, 9, 4} に対して次の手続きを実行したとき、m の値はどれか。',
+c:'整数型: m ← A[1]\nfor (i を 2 から 5 まで 1 ずつ増やす)\n if (A[i] > m)\n m ← A[i]\n endif\nendfor',
+o:['3','4','7','9'],a:3,e:'最大値を探す走査。m は 3→7→7→9→9 と更新され、最終的に 9。'},
+{d:'科目B・アルゴリズム',q:'空のスタックに push(5), push(8), pop(), push(2), pop() を順に実行した。最後の pop() で取り出される値はどれか。',
+o:['2','5','8','取り出せない'],a:0,e:'push5, push8 → pop で 8 が出る → push2 → pop で 2。スタックは LIFO。'},
+{d:'科目B・アルゴリズム',q:'空のキューに enqueue(A), enqueue(B), dequeue(), enqueue(C) を実行した後、キューの先頭にある要素はどれか。',
+o:['A','B','C','空である'],a:1,e:'キューは FIFO。dequeue で A が出て、残りは B, C。先頭は B。'},
+{d:'科目B・アルゴリズム',q:'整列済み配列 {2, 5, 8, 12, 16, 23, 38}（要素番号 1〜7）から二分探索で 23 を探す。最初に比較される要素はどれか。',
+o:['8','12','16','23'],a:1,e:'中央の要素番号 4（値 12）とまず比較する。23 > 12 なので右半分へ進む。'},
+{d:'科目B・アルゴリズム',q:'単方向リスト A → B → C がある。B の直後に新しいノード X を挿入する手順として正しいものはどれか。',
+o:['X.next ← C とし、B.next ← X とする','B.next ← X とし、X.next ← B とする','X.next ← B とし、A.next ← X とする','C.next ← X とするだけ'],
+a:0,e:'先に X の次を C に向けてから、B の次を X に付け替える。順序を逆にすると C への参照を失う。'},
+{d:'科目B・アルゴリズム',q:'再帰関数 f(n) が「n ≤ 1 なら 1、そうでなければ n × f(n−1)」と定義されている。f(4) の値はどれか。',
+o:['10','12','16','24'],a:3,e:'f(4) = 4×f(3) = 4×3×f(2) = 4×3×2×f(1) = 24。階乗の計算。'},
+{d:'科目B・アルゴリズム',q:'次の二重ループで、内側の処理（count の加算）は何回実行されるか。',
+c:'整数型: count ← 0\nfor (i を 1 から 4 まで 1 ずつ増やす)\n for (j を 1 から i まで 1 ずつ増やす)\n count ← count + 1\n endfor\nendfor',
+o:['10 回','12 回','16 回','20 回'],a:0,e:'i=1 で 1 回、i=2 で 2 回、i=3 で 3 回、i=4 で 4 回。合計 1+2+3+4 = 10 回。'},
+{d:'科目B・情報セキュリティ',q:'SQL インジェクション攻撃への対策として最も適切なものはどれか。',
+o:['入力値をそのまま SQL 文に連結する','プレースホルダ（バインド変数）を使って SQL を組み立てる','エラーメッセージを詳細に表示する','データベースのパスワードを長くする'],
+a:1,e:'プレースホルダを使えば入力値が SQL の構文として解釈されず、注入を防げる。'},
+{d:'科目B・情報セキュリティ',q:'クロスサイトスクリプティング（XSS）への対策として適切なものはどれか。',
+o:['利用者の入力をそのまま HTML に出力する','出力時に特殊文字をエスケープする','パスワードを平文で保存する','管理者権限で常時ログインする'],
+a:1,e:'< や > などをエスケープしてスクリプトとして実行されないようにする。'},
+{d:'科目B・情報セキュリティ',q:'パスワードをデータベースに保存する方法として適切なものはどれか。',
+o:['平文のまま保存する','共通鍵で暗号化して鍵も同じ DB に保存する','ソルトを加えてハッシュ化して保存する','Base64 でエンコードして保存する'],
+a:2,e:'ソルト付きハッシュなら、漏えいしても元のパスワードを復元しにくく、レインボーテーブル攻撃にも強い。Base64 は符号化にすぎない。'},
+{d:'科目B・情報セキュリティ',q:'フィッシング対策として、利用者が行う行動として最も適切なものはどれか。',
+o:['メール内のリンクから急いでログインする','送信者アドレスとリンク先 URL を確認し、公式サイトから直接アクセスする','添付ファイルをまず開いて内容を確認する','同じパスワードを全サービスで使い回す'],
+a:1,e:'リンクを踏まず公式経路からアクセスするのが基本。あわせて多要素認証の有効化も有効。'}
+];
+
+// ---------- quiz engine ----------
+function buildQuiz(rootId, questions, label){
+questions = questions.map(function(q, qi){
+var order = [0,1,2,3]; var seed = (((qi+1) * 2654435761) ^ (label.length * 40503) ^ 0x9e3779b9) >>> 0;
+for (var i = 3; i > 0; i--) {
+seed ^= seed << 13; seed >>>= 0; seed ^= seed >> 17; seed ^= seed << 5; seed >>>= 0;
+var j = seed % (i + 1), t = order[i]; order[i] = order[j]; order[j] = t;
+}
+var copy = {}; for (var k in q) copy[k] = q[k];
+copy.o = order.map(function(x){ return q.o[x]; });
+copy.a = order.indexOf(q.a);
+return copy;
+});
+var root = document.getElementById(rootId);
+var answers = new Array(questions.length).fill(-1);
+var filter = 'all';
+var domains = [];
+questions.forEach(function(q){ if (domains.indexOf(q.d) === -1) domains.push(q.d);});
+
+var bar = document.createElement('div'); bar.className = 'quiz-bar';
+bar.innerHTML =
+'<div class="row"><strong>' + label + '　<span class="prog-text"></span></strong>' +
+'<span><button type="button" class="btn ghost redo">重做全部</button> ' +
+'<button type="button" class="btn show-score">查看成绩</button></span></div>' +
+'<div class="progress"><i></i></div><div class="chips"></div>';
+root.appendChild(bar);
+var progText = bar.querySelector('.prog-text');
+var progBar = bar.querySelector('.progress i');
+var chipsEl = bar.querySelector('.chips');
+
+var chipDefs = [{k:'all', t:'全部'}].concat(
+domains.map(function(d){ return {k:d, t:d};}),
+[{k:'__wrong', t:'只看错题'}, {k:'__todo', t:'只看未答'}]);
+chipDefs.forEach(function(cd){
+var b = document.createElement('button');
+b.type = 'button'; b.className = 'chip' + (cd.k === 'all'? ' on': ''); b.textContent = cd.t;
+b.addEventListener('click', function(){
+filter = cd.k;
+chipsEl.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('on');});
+b.classList.add('on'); applyFilter();
+});
+chipsEl.appendChild(b);
+});
+
+var listEl = document.createElement('div'); root.appendChild(listEl);
+var cards = questions.map(function(q, qi){
+var card = document.createElement('article'); card.className = 'q';
+var html = '<div class="meta"><span>第 ' + (qi + 1) + ' 题 / 共 ' + questions.length + ' 题</span><b>' + q.d + '</b></div>' +
+'<h3>' + q.q + '</h3>';
+if (q.c) html += '<pre>' + q.c.replace(/</g, '&lt;') + '</pre>';
+html += '<div class="opts">';
+q.o.forEach(function(opt, oi){
+html += '<button type="button" class="opt" data-oi="' + oi + '"><span class="k">' + 'アイウエ'[oi] + '</span>' + opt + '</button>';
+});
+html += '</div><div class="explain"></div>';
+card.innerHTML = html;
+var explain = card.querySelector('.explain');
+card.querySelectorAll('.opt').forEach(function(btn){
+btn.addEventListener('click', function(){
+if (answers[qi]!== -1) return;
+var oi = parseInt(btn.getAttribute('data-oi'), 10);
+answers[qi] = oi;
+card.querySelectorAll('.opt').forEach(function(b2){
+b2.disabled = true;
+var i2 = parseInt(b2.getAttribute('data-oi'), 10);
+if (i2 === q.a) b2.classList.add('right');
+else if (i2 === oi) b2.classList.add('wrong');
+});
+var ok = oi === q.a;
+explain.innerHTML = '<span class="verdict ' + (ok? 'ok': 'ng') + '">' +
+(ok? '✓ 正解': '✗ 不正解（正解は ' + 'アイウエ'[q.a] + '）') + '</span>　' + q.e;
+explain.classList.add('show');
+updateProgress();
+if (answers.every(function(a){ return a!== -1;})) showSummary(true);
+});
+});
+listEl.appendChild(card);
+return card;
+});
+
+var summary = document.createElement('div');
+summary.className = 'card summary'; root.appendChild(summary);
+
+function updateProgress(){
+var done = answers.filter(function(a){ return a!== -1;}).length;
+var right = answers.filter(function(a, i){ return a === questions[i].a;}).length;
+progText.textContent = '已答 ' + done + ' / ' + questions.length + ' · 答对 ' + right;
+progBar.style.width = (done / questions.length * 100) + '%';
+}
+function applyFilter(){
+cards.forEach(function(card, i){
+var show = true;
+if (filter === '__wrong') show = answers[i]!== -1 && answers[i]!== questions[i].a;
+else if (filter === '__todo') show = answers[i] === -1;
+else if (filter!== 'all') show = questions[i].d === filter;
+card.style.display = show? '': 'none';
+});
+}
+function showSummary(scroll){
+var done = answers.filter(function(a){ return a!== -1;}).length;
+var right = answers.filter(function(a, i){ return a === questions[i].a;}).length;
+var pct = done? Math.round(right / questions.length * 100): 0;
+var rows = domains.map(function(d){
+var idx = questions.map(function(q, i){ return q.d === d? i: -1;}).filter(function(i){ return i >= 0;});
+var r = idx.filter(function(i){ return answers[i] === questions[i].a;}).length;
+var w = idx.length? Math.round(r / idx.length * 100): 0;
+return '<tr><td>' + d + '</td><td>' + r + ' / ' + idx.length + '</td>' +
+'<td class="bar-cell"><div class="mini-bar"><i style="width:' + w + '%"></i></div></td><td>' + w + '%</td></tr>';
+}).join('');
+var wrongIdx = questions.map(function(q, i){ return i;})
+.filter(function(i){ return answers[i]!== -1 && answers[i]!== questions[i].a;});
+var wrongHtml = wrongIdx.length
+? '<h3>错题清单（' + wrongIdx.length + ' 题）</h3><ul class="wrong-list">' + wrongIdx.map(function(i){
+return '<li>第 ' + (i + 1) + ' 题' + questions[i].q +
+'<br>正确答案：' + 'アイウエ'[questions[i].a] + '．' + questions[i].o[questions[i].a] + '</li>';
+}).join('') + '</ul><p>点上方「只看错题」可以逐题回看解析。</p>'
+: (done === questions.length? '<p>全部答对，状态很好。考前把公式速查再过一遍即可。</p>': '');
+summary.innerHTML =
+'<h3 style="margin-top:0">' + label + ' 成绩</h3>' +
+'<div><span class="score-big">' + right + ' / ' + questions.length + '</span>' +
+'　正确率 ' + pct + '%（已答 ' + done + ' 题）</div>' +
+'<p>' + (done < questions.length? '还没答完，答完全部后这里会给出完整统计。':
+pct >= 80? '达到稳过线（本番合格约 60%）。保持手感，重点防粗心。':
+pct >= 60? '在合格线附近。把错题领域回速查补一遍，再重做错题。':
+'离合格线还有距离。先按下方分领域表找出最弱的 2 个领域，读速查后再重做。') + '</p>' +
+'<table><thead><tr><th>领域</th><th>答对 / 总数</th><th></th><th>正确率</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+wrongHtml;
+summary.classList.add('show');
+if (scroll) summary.scrollIntoView({behavior:'instant', block:'start'});
+}
+bar.querySelector('.show-score').addEventListener('click', function(){ showSummary(true);});
+bar.querySelector('.redo').addEventListener('click', function(){
+answers = new Array(questions.length).fill(-1);
+cards.forEach(function(card){
+card.querySelectorAll('.opt').forEach(function(b){ b.disabled = false; b.classList.remove('right','wrong');});
+var ex = card.querySelector('.explain'); ex.classList.remove('show'); ex.innerHTML = '';
+});
+summary.classList.remove('show'); summary.innerHTML = '';
+filter = 'all';
+chipsEl.querySelectorAll('.chip').forEach(function(c, i){ c.classList.toggle('on', i === 0);});
+applyFilter(); updateProgress();
+root.scrollIntoView({behavior:'instant', block:'start'});
+});
+updateProgress();
+}
+buildQuiz('quiz-a-root', QA, '科目 A');
+buildQuiz('quiz-b-root', QB, '科目 B');
+</script>
+</body>
+</html>
