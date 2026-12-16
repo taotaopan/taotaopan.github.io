@@ -162,11 +162,13 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 4px}
 
 <section id="plan">
   <h2>考前安排（12/16 → 12/25）</h2>
-  <p class="lead">今天 12 月 16 日，距考试 9 天。原则：先用本页测验摸清弱项，再回速查补洞，最后两天只看错题和公式。</p>
+  <p class="lead" id="plan-lead">原则：先用模拟和本页测验摸清弱项，再回速查补洞，最后两天只看错题和公式。作答进度会自动保存在这台电脑的浏览器里，刷新或关掉页面再打开不会丢；点「重做全部」才会清空。</p>
   <div class="plan">
-    <div class="card"><b>12/16–17 摸底</b><p>做完科目 A 60 题 + 科目 B 12 题，看分领域正确率，标出最弱的 2–3 个领域。</p></div>
-    <div class="card"><b>12/18–20 补弱项</b><p>按弱项领域重读速查条目，再做 IPA 样题对应部分；计算题每天至少 10 道。</p></div>
-    <div class="card"><b>12/21–22 全真模拟</b><p>用令和 7 / 6 年度公开题限时做：科目 A 90 分钟、科目 B 100 分钟，练节奏。</p></div>
+    <div class="card"><b>12/16 模拟②</b><p>限时答题卡做令和 5 年度：科目 A 20 问 / 30 分钟、科目 B 6 问 / 30 分钟，做完看分领域结果。</p></div>
+    <div class="card"><b>12/17–18 错题复盘 + 摸弱项</b><p>先复盘模拟①②错题，再用本页科目 A 60 题 + 科目 B 12 题摸清最弱的 2–3 个领域，回速查补洞。</p></div>
+    <div class="card"><b>12/19 网球 + 轻量</b><p>9:00–11:00 上井草网球；学习只做轻量回顾，不加新量。</p></div>
+    <div class="card"><b>12/20 全真模拟③</b><p>限时答题卡：科目 A 60 问 / 90 分钟、科目 B 20 问 / 100 分钟。重复题只练节奏和耐力，分数会虚高。</p></div>
+    <div class="card"><b>12/21–22 弱项专项</b><p>按模拟③和本页测验暴露的弱项重读速查，再做对应领域题；计算题每天至少 10 道。</p></div>
     <div class="card"><b>12/23 错题重做</b><p>只重做错题和「蒙对」的题，公式速查过一遍，确认每个公式会代入。</p></div>
     <div class="card"><b>12/24 轻量收尾</b><p>只看公式表和速记，不做新题；备好受験票、身份证件，早睡。</p></div>
     <div class="card"><b>12/25 早上考试</b><p>提前到考场。科目 A 平均每题 1.5 分钟，不会的先标记跳过；科目 B 先做安全题再啃算法。</p></div>
@@ -349,6 +351,8 @@ footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 4px}
   if (days > 0) { el.textContent = 'あと ' + days + ' 日'; lab.textContent = '距 12/25 早上考试还有 ' + days + ' 天'; }
   else if (days === 0) { el.textContent = '本日'; lab.textContent = '今天考试，加油！'; }
   else { el.textContent = '終了'; lab.textContent = '考试日已过'; }
+  var lead = document.getElementById('plan-lead');
+  if (lead && days > 0) lead.textContent = '今天 ' + (now.getMonth()+1) + ' 月 ' + now.getDate() + ' 日，距考试 ' + days + ' 天。' + lead.textContent;
 })();
 
 // ---------- notes search ----------
@@ -491,6 +495,12 @@ return copy;
 });
 var root = document.getElementById(rootId);
 var answers = new Array(questions.length).fill(-1);
+var storeKey = 'fe-quiz-answers-v1-' + rootId;
+try {
+  var saved = JSON.parse(localStorage.getItem(storeKey) || '[]');
+  if (Array.isArray(saved)) saved.forEach(function(v,i){ if (i < answers.length && v >= 0 && v < 4) answers[i] = v; });
+} catch(e) {}
+function saveAnswers(){ try { localStorage.setItem(storeKey, JSON.stringify(answers)); } catch(e) {} }
 var filter = 'all';
 var domains = [];
 questions.forEach(function(q){ if (domains.indexOf(q.d) === -1) domains.push(q.d);});
@@ -533,11 +543,7 @@ html += '<button type="button" class="opt" data-oi="' + oi + '"><span class="k">
 html += '</div><div class="explain"></div>';
 card.innerHTML = html;
 var explain = card.querySelector('.explain');
-card.querySelectorAll('.opt').forEach(function(btn){
-btn.addEventListener('click', function(){
-if (answers[qi]!== -1) return;
-var oi = parseInt(btn.getAttribute('data-oi'), 10);
-answers[qi] = oi;
+function renderAnswer(oi){
 card.querySelectorAll('.opt').forEach(function(b2){
 b2.disabled = true;
 var i2 = parseInt(b2.getAttribute('data-oi'), 10);
@@ -548,10 +554,17 @@ var ok = oi === q.a;
 explain.innerHTML = '<span class="verdict ' + (ok? 'ok': 'ng') + '">' +
 (ok? '✓ 正解': '✗ 不正解（正解は ' + 'アイウエ'[q.a] + '）') + '</span>　' + q.e;
 explain.classList.add('show');
+}
+card.querySelectorAll('.opt').forEach(function(btn){
+btn.addEventListener('click', function(){
+if (answers[qi]!== -1) return;
+var oi = parseInt(btn.getAttribute('data-oi'), 10);
+answers[qi] = oi; saveAnswers(); renderAnswer(oi);
 updateProgress();
 if (answers.every(function(a){ return a!== -1;})) showSummary(true);
 });
 });
+if (answers[qi] !== -1) renderAnswer(answers[qi]);
 listEl.appendChild(card);
 return card;
 });
@@ -608,7 +621,7 @@ if (scroll) summary.scrollIntoView({behavior:'instant', block:'start'});
 }
 bar.querySelector('.show-score').addEventListener('click', function(){ showSummary(true);});
 bar.querySelector('.redo').addEventListener('click', function(){
-answers = new Array(questions.length).fill(-1);
+answers = new Array(questions.length).fill(-1); saveAnswers();
 cards.forEach(function(card){
 card.querySelectorAll('.opt').forEach(function(b){ b.disabled = false; b.classList.remove('right','wrong');});
 var ex = card.querySelector('.explain'); ex.classList.remove('show'); ex.innerHTML = '';
@@ -620,6 +633,7 @@ applyFilter(); updateProgress();
 root.scrollIntoView({behavior:'instant', block:'start'});
 });
 updateProgress();
+if (answers.every(function(a){ return a!== -1;})) showSummary(false);
 }
 buildQuiz('quiz-a-root', QA, '科目 A');
 buildQuiz('quiz-b-root', QB, '科目 B');
