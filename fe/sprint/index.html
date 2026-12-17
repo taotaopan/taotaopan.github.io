@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>FE 零基础 7 天冲刺</title>
+<style>
+:root{
+  --bg:#eef1f6; --card:#ffffff; --ink:#17233b; --muted:#5b6b85; --line:#d8e0ec;
+  --accent:#1d4ed8; --accent2:#0f766e; --accent-soft:#e3ebfd; --teal-soft:#dcf2ee;
+  --ok:#15803d; --ok-bg:#e7f6ec; --bad:#b91c1c; --bad-bg:#fdecec; --warn:#b45309; --warn-bg:#fdf3e3;
+  --code-bg:#0f1c33; --code-ink:#dce8fb; --shadow:0 1px 3px rgba(23,35,59,.08),0 8px 24px rgba(23,35,59,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0d1420; --card:#16202f; --ink:#e8eef7; --muted:#9db0c9; --line:#2a3a52;
+    --accent:#6ea8ff; --accent2:#2dd4bf; --accent-soft:#1d2f52; --teal-soft:#123a36;
+    --ok:#4ade80; --ok-bg:#123524; --bad:#f87171; --bad-bg:#3d1a1a; --warn:#fbbf24; --warn-bg:#3a2c10;
+    --code-bg:#0a1220; --code-ink:#dce8fb; --shadow:none; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  line-height:1.65;padding-bottom:env(safe-area-inset-bottom,0px)}
+button{min-height:40px;font:inherit;cursor:pointer}
+a{color:var(--accent)}
+.wrap{max-width:1220px;margin:0 auto;padding:0 20px 64px}
+header.hero{background:linear-gradient(120deg,#3b1d5e,#1d4ed8 55%,#0f766e);color:#fff;border-radius:0 0 20px 20px}
+.hero-in{max-width:1220px;margin:0 auto;padding:34px 20px 26px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+.hero h1{margin:0 0 6px;font-size:clamp(26px,4vw,38px);letter-spacing:.02em}
+.hero p{margin:0;color:#dbe7ff;max-width:680px}
+.hero a{color:#fff}
+.count{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:12px 20px;text-align:center;min-width:190px}
+.count b{display:block;font-size:34px;line-height:1.1}
+.count span{font-size:13px;color:#dbe7ff}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero-meta span{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px;font-size:13px}
+.layout{display:grid;grid-template-columns:210px 1fr;gap:24px;align-items:start;margin-top:24px}
+nav.side{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+nav.side a{display:block;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+nav.side a:hover{background:var(--accent-soft)}
+nav.side a.today{background:var(--accent);color:#fff}
+nav.side .nav-h{font-size:12px;color:var(--muted);letter-spacing:.12em;margin:8px 10px 4px}
+main{min-width:0}
+section{scroll-margin-top:18px;margin-bottom:44px}
+h2{font-size:24px;margin:0 0 6px}
+h2 .d{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-size:16px;vertical-align:4px;margin-right:8px}
+.lead{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:5px 0;font-size:14.5px}
+.card li b{color:var(--accent)}
+.jp{color:var(--accent2);font-weight:600}
+.pill{display:inline-block;border-radius:6px;padding:0 7px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.pill.hi{background:var(--bad-bg);color:var(--bad)}
+.pill.mid{background:var(--warn-bg);color:var(--warn)}
+.pill.lo{background:var(--teal-soft);color:var(--accent2)}
+.tip{background:var(--warn-bg);color:var(--ink);border-left:4px solid var(--warn);border-radius:8px;padding:10px 14px;font-size:14.5px;margin:12px 0}
+.tip b{color:var(--warn)}
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.plan .card{padding:14px 16px;position:relative}
+.plan .card.today{border:2px solid var(--accent)}
+.plan .card.today::after{content:"今天";position:absolute;top:10px;right:12px;background:var(--accent);color:#fff;border-radius:999px;font-size:12px;padding:1px 10px}
+.plan .card.done{opacity:.6}
+.plan b{color:var(--accent)}
+.plan p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.plan .stat{font-size:13px;color:var(--accent2);margin-top:6px;font-weight:600}
+/* timetable */
+.tt{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:4px}
+.tt td,.tt th{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tt th{color:var(--muted);font-weight:600;white-space:nowrap}
+/* compare */
+.cmp td:first-child{white-space:nowrap;font-weight:600}
+/* formula */
+.f{font-family:ui-monospace,"SF Mono",Consolas,monospace;background:var(--accent-soft);border-radius:6px;padding:1px 6px;font-size:13.5px}
+/* quiz */
+.qhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:18px 0 12px;box-shadow:var(--shadow)}
+.qhead strong{font-size:16px}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px;flex-basis:100%}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:10px;padding:6px 14px;font-weight:600;font-size:14px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.on{background:var(--accent2);border-color:var(--accent2);color:#fff}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px;box-shadow:var(--shadow)}
+.q .meta{font-size:13px;color:var(--muted)}
+.q h4{margin:6px 0 12px;font-size:16px;line-height:1.6;font-weight:600}
+.q pre{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:14px 16px;overflow-x:auto;font-family:ui-monospace,Consolas,monospace;font-size:14px;line-height:1.55;margin:0 0 12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;font-size:15px;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);align-items:center;justify-content:center;font-weight:700;margin-right:8px;font-size:13px;vertical-align:-6px}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default;opacity:.95}
+.explain{display:none;margin-top:12px;border-radius:10px;padding:11px 14px;font-size:14.5px;background:var(--accent-soft);white-space:pre-line}
+.explain.show{display:block}
+.verdict{font-weight:700}
+.verdict.ok{color:var(--ok)} .verdict.ng{color:var(--bad)}
+.result{display:none;margin-bottom:12px}
+.result.show{display:block}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.links a.card{display:block;text-decoration:none;color:var(--ink);padding:16px 18px}
+.links a.card:hover{border-color:var(--accent)}
+.links b{color:var(--accent)}
+.links p{margin:4px 0 0;color:var(--muted);font-size:14px}
+footer{color:var(--muted);font-size:13.5px;text-align:center;padding:8px 0 4px}
+@media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  nav.side{position:static;display:flex;flex-wrap:wrap;gap:2px;padding:10px}
+  nav.side .nav-h{display:none}
+  nav.side a{padding:6px 10px;font-size:14px}
+  .opts{grid-template-columns:1fr}
+  .hero-in{padding:26px 16px 20px}
+  .wrap{padding:0 14px 48px}
+  .grid2{grid-template-columns:1fr}
+}
+@media print{ nav.side,.btn{display:none} .layout{grid-template-columns:1fr} body{background:#fff} }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>FE 零基础 7 天冲刺</h1>
+      <p>给"之前完全没复习、12/18–12/24 每天全天可学"的版本：每天一块知识点 + 一套当天测验（共 82 题，中文讲解，日文术语保留原文）。配合 <a href="../">FE 学习资料与题库</a> 的十大领域速查、公式表和 72 道日文题使用。</p>
+      <div class="hero-meta">
+        <span>考试：12/25（周五）11:00 开考</span>
+        <span>科目 A 60 问 / 90 分</span>
+        <span>科目 B 20 问 / 100 分</span>
+        <span>两科各 600 / 1000 点合格</span>
+      </div>
+    </div>
+    <div class="count"><b id="countdown">—</b><span id="countdown-label"></span><div style="margin-top:6px;font-size:13px" id="total-stat"></div></div>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="layout">
+<nav class="side" aria-label="目录">
+  <div class="nav-h">总览</div>
+  <a href="#strategy">得分策略</a>
+  <a href="#plan">7 天计划</a>
+  <div class="nav-h">每天</div>
+  <a href="#d1" data-day="1">D1 基础理论·硬件</a>
+  <a href="#d2" data-day="2">D2 DB·网络·安全</a>
+  <a href="#d3" data-day="3">D3 科目B 伪代码</a>
+  <a href="#d4" data-day="4">D4 开发·管理</a>
+  <a href="#d5" data-day="5">D5 战略·法务</a>
+  <a href="#d6" data-day="6">D6 全真模拟</a>
+  <a href="#d7" data-day="7">D7 冲刺·收尾</a>
+  <div class="nav-h">附录</div>
+  <a href="#confuse">易混淆对照</a>
+  <a href="#exam-day">考试当天</a>
+  <a href="#links">题源链接</a>
+</nav>
+<main>
+
+<!-- ================= STRATEGY ================= -->
+<section id="strategy">
+  <h2>得分策略：7 天怎么拿到 600 分</h2>
+  <p class="lead">合格线是两科各 600 / 1000（IRT 计分，大致相当于答对 6 成左右）。目标不是全会，而是把高频、易拿分的部分吃透，两科都稳过 6 成。</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>你的优势：先拿稳的分</h3>
+      <ul>
+        <li><b>科目 B 伪代码（16 问）</b>：你是在职 SE，循环、数组、递归都是日常。难点只在"不出错地手动追踪"，练熟格式就能稳拿。<span class="pill hi">最高优先</span></li>
+        <li><b>技术要素</b>（DB / SQL / 网络 / 安全）：工作里接触过，科目 A 里题量最大的一块。<span class="pill hi">高</span></li>
+        <li><b>开发技术</b>：测试、模型、UML，概念为主，一天能过完。<span class="pill mid">中</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>你的短板：靠背、靠日文术语</h3>
+      <ul>
+        <li><b>ストラテジ系</b>（财务、经营战略、法务）：工程师最陌生，但题型固定，背熟术语就能拿分。<span class="pill hi">高</span></li>
+        <li><b>マネジメント系</b>（项目管理、服务管理、审计）：EVM、关键路径是必考计算。<span class="pill mid">中</span></li>
+        <li><b>日文题面</b>：本番全日文。本页知识点都标了日文原词，测验时<b>看到不认识的片假名术语就记下来</b>。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>可以放弃 / 轻扫的部分</h3>
+      <ul>
+        <li>逻辑电路图、浮点数格式的细节计算、オートマトン、BNF：出题少、性价比低，遇到就蒙。<span class="pill lo">低</span></li>
+        <li>各种冷门标准编号（ISO 只记 9001 / 14001 / 27001）。</li>
+        <li>科目 A 里个别超长计算题：超过 3 分钟就先标记跳过，最后回头。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>每天的固定节奏（全天版）</h3>
+      <table class="tt">
+        <tr><th>09:00–12:00</th><td>读当天知识点（本页 + <a href="../#notes">速查</a>），边读边做笔记</td></tr>
+        <tr><th>13:00–15:00</th><td>做本页当天测验，错题回看解析</td></tr>
+        <tr><th>15:30–18:00</th><td>同领域刷过去问（<a href="https://www.fe-siken.com/fekakomon.php" target="_blank" rel="noopener">過去問道場</a> 按分野出题），每天 40–60 题</td></tr>
+        <tr><th>19:30–21:30</th><td>错题整理 + 科目 B 伪代码 3–4 题（每天都练，保持手感）</td></tr>
+        <tr><th>22:30 前</th><td>睡觉。连续 7 天全天，睡眠比多学 1 小时更值钱</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLAN ================= -->
+<section id="plan">
+  <h2>7 天计划（12/18 → 12/25）</h2>
+  <p class="lead" id="plan-lead">按考试权重和难度排序：先理论和技术（后面所有题的基础），第 3 天集中攻科目 B，第 6 天全真模拟检验，第 7 天只补漏。每天卡片下方显示该天测验的完成情况（进度保存在本机浏览器）。</p>
+  <div class="plan" id="plan-grid">
+    <div class="card" data-day="1"><b>12/18（四）D1 基础理论 + 计算机系统</b><p>进制、补码、逻辑运算、组合概率、数据结构、CPU、缓存、可用率、RAID、OS。</p><div class="stat"></div></div>
+    <div class="card" data-day="2"><b>12/19（五）D2 DB · 网络 · 安全</b><p>正规化、SQL、事务恢复、子网计算、协议端口、加密与签名、攻击手法与对策。科目 A 最大块。</p><div class="stat"></div></div>
+    <div class="card" data-day="3"><b>12/20（六）D3 科目 B 伪代码专攻</b><p>擬似言語规则、追踪表、排序 / 搜索 / 递归 / 栈队列 / 二维数组，外加科目 B 安全题思路。</p><div class="stat"></div></div>
+    <div class="card" data-day="4"><b>12/21（日）D4 开发技术 + 项目 / 服务管理</b><p>测试方法、敏捷、关键路径、EVM、工数计算、备份恢复、ITIL、系统审计。</p><div class="stat"></div></div>
+    <div class="card" data-day="5"><b>12/22（一）D5 战略 · 财务 · 法务</b><p>损益分岐点、财务指标、SWOT / PPM / 5 forces / BSC、云与采购、著作权、派遣与请负。</p><div class="stat"></div></div>
+    <div class="card" data-day="6"><b>12/23（二）D6 全真模拟 + 复盘</b><p>IPA 官方样题限时：A 60 问 / 90 分，B 20 问 / 100 分。下午按错题回补对应 Day。</p><div class="stat"></div></div>
+    <div class="card" data-day="7"><b>12/24（三）D7 冲刺题 + 收尾</b><p>上午做冲刺 10 题和所有错题重做；下午过易混淆表和公式；晚上不学新东西，早睡。</p><div class="stat"></div></div>
+    <div class="card" data-day="8"><b>12/25（五）考试</b><p>11:00 开考。A 90 分 → 休息最长 10 分 → B 100 分，结束约 14:20，先吃好早午饭。</p></div>
+  </div>
+</section>
+
+<!-- ================= DAY 1 ================= -->
+<section id="d1" data-day="1">
+  <h2><span class="d">D1 · 12/18</span>基础理论 + 计算机系统</h2>
+  <p class="lead">テクノロジ系的地基。计算题多，但套路固定：每种题型记住一个公式和一个陷阱。</p>
+  <div class="grid2">
+    <div class="card"><h3>数的表示 <span class="jp">基数変換・補数</span></h3><ul>
+      <li><b>进制转换</b>：16 进制 1 位 = 2 进制 4 位。<span class="f">0x2A = 0010 1010 = 42</span>。2 进制小数：0.1₂ = 0.5，0.01₂ = 0.25。</li>
+      <li><b>2 的补数（2の補数）</b>：负数 = 正数按位取反 + 1。n 位范围 −2ⁿ⁻¹ ～ 2ⁿ⁻¹−1（8 位：−128～127）。最高位 1 表示负数。</li>
+      <li><b>移位（シフト）</b>：逻辑左移 1 位 = ×2，右移 1 位 = ÷2。算术右移保留符号位。</li>
+      <li><b>n 位能表示 2ⁿ 种状态</b>：表示 200 种需要 8 位（2⁷=128 不够）。</li>
+      <li><b>误差</b>：桁落ち（相近数相减有效位丢失）、情報落ち（大数加小数，小数被吞）、丸め誤差（舍入）。</li>
+    </ul></div>
+    <div class="card"><h3>逻辑与概率 <span class="jp">論理演算・確率</span></h3><ul>
+      <li><b>AND</b> 都 1 才 1；<b>OR</b> 有 1 就 1；<b>XOR</b> 不同为 1（常用于"反转指定位"）；<b>NOT</b> 取反。</li>
+      <li><b>ド・モルガン</b>：NOT(A AND B) = NOT A OR NOT B；NOT(A OR B) = NOT A AND NOT B。</li>
+      <li><b>掩码（マスク）</b>：AND 0 清零、OR 1 置位、XOR 1 反转。</li>
+      <li><b>排列</b> <span class="f">nPr = n!/(n−r)!</span>（有顺序）；<b>组合</b> <span class="f">nCr = n!/(r!(n−r)!)</span>（无顺序）。</li>
+      <li><b>期望值</b> = Σ 值 × 概率。</li>
+    </ul></div>
+    <div class="card"><h3>数据结构与算法 <span class="jp">データ構造</span></h3><ul>
+      <li><b>スタック</b> LIFO（push / pop）；<b>キュー</b> FIFO（enqueue / dequeue）。</li>
+      <li><b>二分探索木</b>：左 &lt; 根 &lt; 右；<b>中序遍历（通りがけ順）</b>输出升序。前序（行きがけ）、后序（帰りがけ）。</li>
+      <li><b>ヒープ</b>：父节点 ≥（或 ≤）子节点，取最大 / 最小值快。</li>
+      <li><b>计算量</b>：线性搜索 O(n)、二分搜索 O(log n)、冒泡 / 选择 / 插入 O(n²)、快速 / 归并 O(n log n)。</li>
+      <li><b>ハッシュ表</b>：通过散列直接定位，冲突（シノニム）用链表或再散列处理。</li>
+    </ul></div>
+    <div class="card"><h3>CPU 与存储 <span class="jp">プロセッサ・メモリ</span></h3><ul>
+      <li><b>MIPS</b> = 时钟频率 ÷ CPI ÷ 10⁶。<span class="f">2 GHz、CPI 4 → 500 MIPS</span>。</li>
+      <li><b>パイプライン</b>：把指令分阶段重叠执行提高吞吐；分支会导致停顿（ハザード）。</li>
+      <li><b>实效访问时间</b> <span class="f">= 命中率 × 缓存时间 + (1 − 命中率) × 主存时间</span>。</li>
+      <li><b>存储层次</b>：レジスタ ＞ キャッシュ ＞ 主記憶 ＞ SSD ＞ HDD（越上越快越贵越小）。</li>
+      <li><b>仮想記憶</b>：页不在主存 → ページフォールト。置换算法 FIFO（最早进入）/ LRU（最久未用）。スラッシング = 频繁换页导致性能骤降。</li>
+    </ul></div>
+    <div class="card"><h3>可靠性 <span class="jp">稼働率・RAID</span></h3><ul>
+      <li><b>稼働率</b> <span class="f">= MTBF / (MTBF + MTTR)</span>。MTBF 平均故障间隔，MTTR 平均修复时间。</li>
+      <li><b>串联（直列）</b> <span class="f">A × B</span>；<b>并联（並列）</b> <span class="f">1 − (1−A)(1−B)</span>。</li>
+      <li><b>RAID0</b> 条带化（快、无冗余）；<b>RAID1</b> 镜像（容量减半）；<b>RAID5</b> 分散奇偶校验（容量 = (n−1) 台，坏 1 块可恢复）；<b>RAID6</b> 双校验（坏 2 块可恢复）。</li>
+      <li><b>フォールトトレランス</b>：故障也能继续运行；<b>フェールセーフ</b>：故障时转向安全侧；<b>フェールソフト</b>：降级运行；<b>フールプルーフ</b>：防误操作。</li>
+    </ul></div>
+    <div class="card"><h3>OS 与多媒体 <span class="jp">OS・マルチメディア</span></h3><ul>
+      <li><b>进程状态</b>：実行 → 待ち（等 I/O）→ I/O 完成后进入 <b>実行可能</b>（不是直接回到実行）。</li>
+      <li><b>调度</b>：到着順、優先度順、ラウンドロビン（时间片轮转）。</li>
+      <li><b>デッドロック</b>：互相等待对方释放资源；对策是统一资源获取顺序。</li>
+      <li><b>图像容量</b> = 像素数 × 每像素位数 ÷ 8（字节）。<b>声音</b> = 采样频率 × 量子化位数 × 秒数 ÷ 8。</li>
+    </ul></div>
+  </div>
+  <div class="quiz" data-day="1"></div>
+</section>
+
+<!-- ================= DAY 2 ================= -->
+<section id="d2" data-day="2">
+  <h2><span class="d">D2 · 12/19</span>数据库 · 网络 · 信息安全</h2>
+  <p class="lead">科目 A 中占比最大的技术要素。安全部分同时也是科目 B 的 4 道题，今天学透一举两得。</p>
+  <div class="grid2">
+    <div class="card"><h3>数据库设计 <span class="jp">データベース</span></h3><ul>
+      <li><b>主キー</b>：唯一且非空；<b>外部キー</b>：引用别的表的主键，保证<b>参照整合性</b>。</li>
+      <li><b>第 1 正規形</b>：消除重复组（每格一个值）；<b>第 2</b>：消除<b>部分関数従属</b>（非键属性依赖于部分主键）；<b>第 3</b>：消除<b>推移的関数従属</b>（非键 → 非键）。</li>
+      <li><b>关系运算</b>：選択（取行）、射影（取列）、結合（连接表）。</li>
+      <li><b>E-R 図</b>：实体与关系，1 对多 / 多对多（多对多要拆中间表）。</li>
+    </ul></div>
+    <div class="card"><h3>SQL 必考 <span class="jp">SQL</span></h3><ul>
+      <li>执行顺序：FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY。</li>
+      <li><b>WHERE</b> 过滤行（分组前）；<b>HAVING</b> 过滤分组（可用 COUNT / SUM 等集計関数）。</li>
+      <li><b>LIKE</b>：<span class="f">%</span> 任意 0 个以上字符，<span class="f">_</span> 恰好 1 个字符。</li>
+      <li><b>NULL</b> 判断用 <span class="f">IS NULL</span>，不能用 = NULL。<b>DISTINCT</b> 去重。</li>
+      <li>内部結合只留两边都匹配的行；外部結合保留一侧全部行（不匹配填 NULL）。</li>
+    </ul></div>
+    <div class="card"><h3>事务与恢复 <span class="jp">トランザクション</span></h3><ul>
+      <li><b>ACID</b>：原子性（全做或全不做）、一貫性、独立性（隔离）、耐久性（提交后不丢）。</li>
+      <li><b>ロック</b>：共有ロック（读，可多人）、専有ロック（写，独占）。</li>
+      <li><b>ロールバック</b>：用<b>更新前ログ</b>撤销未提交事务。<b>ロールフォワード</b>：磁盘损坏后从备份恢复，再用<b>更新後ログ</b>重做已提交事务。</li>
+      <li><b>2 相コミット</b>：分布式事务先问所有节点能否提交，再统一提交。</li>
+    </ul></div>
+    <div class="card"><h3>网络 <span class="jp">ネットワーク</span></h3><ul>
+      <li><b>层与设备</b>：L1 リピータ / L2 スイッチ・ブリッジ（MAC 地址）/ L3 ルータ（IP 地址）/ L4–7 ゲートウェイ。</li>
+      <li><b>子网</b>：/n 的可用主机数 <span class="f">2^(32−n) − 2</span>（去掉网络地址和广播地址）。/24→254，/26→62，/27→30。</li>
+      <li><b>掩码对照</b>：255.255.255.128 = /25，.192 = /26，.224 = /27，.240 = /28。</li>
+      <li><b>协议</b>：ARP（IP→MAC）、DHCP（自动分配 IP）、DNS（域名→IP）、NAT / NAPT（私有↔全局地址）、NTP（对时）。</li>
+      <li><b>端口</b>：HTTP 80、HTTPS 443、SMTP 25（发信）、POP3 110 / IMAP 143（收信）、SSH 22、DNS 53。</li>
+      <li><b>传输时间</b> <span class="f">= 数据量(bit) ÷ (线路速度 × 传输效率)</span>。注意字节 ×8 换成位。</li>
+    </ul></div>
+    <div class="card"><h3>加密与认证 <span class="jp">暗号・認証</span></h3><ul>
+      <li><b>共通鍵</b>（AES）：加解密同一把钥匙，快；n 人两两通信需 <span class="f">n(n−1)/2</span> 把。</li>
+      <li><b>公開鍵</b>（RSA）：用<b>接收者的公钥</b>加密，接收者私钥解密；n 人需 2n 把。</li>
+      <li><b>数字签名</b>：<b>发送者私钥</b>签名，接收者用发送者公钥验证 → 证明本人 + 未被篡改。</li>
+      <li><b>認証局（CA）</b>发行数字证书，证明"这个公钥确实属于此人"。</li>
+      <li><b>ハッシュ</b>（SHA-256）：不可逆，用于篡改检测和密码保存（加ソルト）。</li>
+      <li><b>多要素認証</b>：知识（密码）+ 持有（手机）+ 生物（指纹）中的两种以上。</li>
+    </ul></div>
+    <div class="card"><h3>攻击与对策 <span class="jp">脅威・対策</span></h3><ul>
+      <li><b>SQL インジェクション</b> → プレースホルダ；<b>XSS</b> → 输出时エスケープ；<b>CSRF</b> → 令牌 / 重要操作再认证。</li>
+      <li><b>パスワードリスト攻撃</b>（用别处泄露的账号密码）→ 各网站不重复密码 + 多要素；<b>ブルートフォース</b> → 失败锁定。</li>
+      <li><b>標的型攻撃</b>、<b>ランサムウェア</b>（加密勒索 → 离线备份）、<b>ソーシャルエンジニアリング</b>（骗人不骗机器）、<b>DDoS</b>。</li>
+      <li><b>防御</b>：ファイアウォール、<b>WAF</b>（Web 应用层）、IDS（检测）/ IPS（阻断）、<b>DMZ</b>（放公开服务器的缓冲区）、VPN。</li>
+      <li><b>管理</b>：ISMS（PDCA）、CIA（機密性・完全性・可用性）、<b>CSIRT</b>（事故响应团队）。</li>
+      <li><b>风险应对</b>：回避（不做）、低減（降低）、移転（保险 / 外包）、受容（接受）。</li>
+    </ul></div>
+  </div>
+  <div class="quiz" data-day="2"></div>
+</section>
+
+<!-- ================= DAY 3 ================= -->
+<section id="d3" data-day="3">
+  <h2><span class="d">D3 · 12/20</span>科目 B 伪代码专攻</h2>
+  <p class="lead">科目 B 20 问中 16 问是算法。题目都是选择题，但要你在脑中运行程序。决胜点：<b>格式熟练 + 画追踪表 + 盯紧边界</b>。</p>
+  <div class="grid2">
+    <div class="card"><h3>擬似言語 速读规则</h3><ul>
+      <li><span class="f">整数型: x ← 0</span> 声明并赋值；<span class="f">←</span> 是赋值，<span class="f">=</span> 是比较。</li>
+      <li><span class="f">if (条件) … elseif … else … endif</span></li>
+      <li><span class="f">while (条件) … endwhile</span>：先判断再执行；<span class="f">do … while (条件)</span>：至少执行 1 次。</li>
+      <li><span class="f">for (i を 1 から n まで 1 ずつ増やす)</span>：i = 1, 2, …, n（<b>含 n</b>）。</li>
+      <li><b>数组下标从 1 开始</b>！<span class="f">{3, 5, 7}</span> 中 A[1]=3。<span class="f">A の要素数</span> = 长度。二维 <span class="f">A[行][列]</span>。</li>
+      <li><span class="f">mod</span> 取余；<span class="f">÷</span> 在整数间是<b>整除（舍去小数）</b>：7 ÷ 2 = 3。</li>
+      <li><span class="f">○整数型: f(整数型: n)</span> 定义函数，<span class="f">return</span> 返回值并立即结束。</li>
+      <li><span class="f">and / or / not</span>；<span class="f">未定義</span>、<span class="f">null</span> 表示空引用。</li>
+    </ul></div>
+    <div class="card"><h3>追踪表做法（一定要动笔）</h3><ul>
+      <li>草稿纸上一列一个变量，每执行一次赋值写一行。<b>循环条件也写进去</b>（是否继续）。</li>
+      <li>先看清<b>问的是什么</b>：最终值？某一时刻的值？循环执行次数？输出顺序？</li>
+      <li><b>边界三查</b>：&lt; 还是 ≤？从 0 还是 1 开始？循环结束时变量已经多加了 1？</li>
+      <li>选项里常有"差 1"的陷阱（如 15 vs 16），说明出题人就在考边界。</li>
+      <li>空栏补全题：把每个选项代进去<b>跑一个小例子</b>（2–3 个元素就够）。</li>
+    </ul></div>
+    <div class="card"><h3>必会算法模板</h3><ul>
+      <li><b>合计 / 最大值</b>：初值设成第 1 个元素或 0，逐个比较更新。</li>
+      <li><b>线性搜索</b>：找到就 return 位置，找不到 return −1 等特殊值。</li>
+      <li><b>二分搜索</b>：<span class="f">mid ← (low + high) ÷ 2</span>；小了 low ← mid+1，大了 high ← mid−1。</li>
+      <li><b>冒泡排序</b>：相邻比较交换，每一趟把最大值"冒"到末尾。<b>插入排序</b>：把元素插到前面已排好的位置。<b>选择排序</b>：每趟选最小放前面。</li>
+      <li><b>交换</b>：必须用临时变量 tmp（tmp ← a; a ← b; b ← tmp）。</li>
+      <li><b>递归</b>：画调用树，先一路"下去"到终止条件，再一层层"回来"计算。</li>
+      <li><b>最大公约数</b>（ユークリッドの互除法）、<b>素数判定</b>、<b>10→2 进制</b>（反复 mod 2、÷ 2）。</li>
+    </ul></div>
+    <div class="card"><h3>科目 B 安全题（4 问）思路</h3><ul>
+      <li>是<b>阅读理解型情景题</b>：给一段公司规定 / 事故经过，问"最适切的对策"或"规定里缺了什么"。</li>
+      <li>答题原则：<b>最小权限</b>、<b>职责分离</b>、<b>留日志可追踪</b>、<b>先报告再处理</b>、<b>疑似感染先断网</b>。</li>
+      <li>选项里"方便但不安全"的（共用账号、密码贴便签、关掉日志）一律排除。</li>
+      <li>只选<b>针对题中那个具体问题</b>的对策，泛泛而谈的"加强教育"往往不是最优。</li>
+      <li>建议考试时<b>先做安全 4 题</b>（快、稳），再做算法。</li>
+    </ul></div>
+  </div>
+  <div class="tip"><b>时间分配：</b>科目 B 100 分钟 / 20 题 = 每题 5 分钟。一道题追踪超过 8 分钟就先标记跳过，CBT 可以回头改。</div>
+  <div class="quiz" data-day="3"></div>
+</section>
+
+<!-- ================= DAY 4 ================= -->
+<section id="d4" data-day="4">
+  <h2><span class="d">D4 · 12/21</span>开发技术 + 项目管理 + 服务管理</h2>
+  <p class="lead">开发技术是你的老本行，快速过；重点放在项目管理的计算（关键路径、EVM、工数）和服务管理的概念区分。</p>
+  <div class="grid2">
+    <div class="card"><h3>开发流程与模型 <span class="jp">開発プロセス</span></h3><ul>
+      <li>要件定義 → 外部設計（用户可见）→ 内部設計（程序内部）→ プログラミング → テスト → 運用。</li>
+      <li><b>ウォーターフォール</b>：一步到底不回头；<b>プロトタイピング</b>：先做样品确认需求；<b>スパイラル</b>：反复迭代 + 风险评估。</li>
+      <li><b>アジャイル / スクラム</b>：スプリント（1–4 周）、プロダクトバックログ、デイリースクラム。<b>XP</b>：ペアプログラミング、<b>テスト駆動開発（先写测试）</b>、リファクタリング（不改外部行为改内部结构）。</li>
+      <li><b>DevOps</b>：开发与运维协作，持续集成 / 持续交付（CI/CD）。</li>
+    </ul></div>
+    <div class="card"><h3>测试 <span class="jp">テスト</span></h3><ul>
+      <li><b>ホワイトボックス</b>（看内部）：命令網羅 &lt; 判定（分岐）網羅 &lt; 条件網羅 &lt; 複数条件網羅。</li>
+      <li><b>ブラックボックス</b>（只看输入输出）：<b>同値分割</b>（每个等价类取代表值）、<b>境界値分析</b>（取边界两侧，如 1≤x≤100 → 0, 1, 100, 101）。</li>
+      <li><b>スタブ</b>：代替<b>下位</b>（被调用的）未完成模块；<b>ドライバ</b>：代替<b>上位</b>（调用方）模块。</li>
+      <li><b>回帰テスト</b>：改完后确认原本正常的地方没被改坏。</li>
+      <li><b>モジュール設計</b>：强度（凝集度）越高越好，结合度越低越好（<b>データ結合</b>最好）。</li>
+      <li><b>UML</b>：クラス図（静态结构）、ユースケース図（功能与角色）、シーケンス図（按时间的消息交互）、アクティビティ図（流程）、ステートマシン図（状态变化）。</li>
+    </ul></div>
+    <div class="card"><h3>项目管理 <span class="jp">プロジェクトマネジメント</span></h3><ul>
+      <li><b>WBS</b>：把工作分层分解到可管理的粒度。</li>
+      <li><b>クリティカルパス</b>：从开始到结束<b>最长</b>的路径，上面作业余裕为 0，延误即拖总工期。</li>
+      <li><b>余裕（フロート）</b> = 最迟开始 − 最早开始。</li>
+      <li><b>PERT 三点估算</b> <span class="f">(楽観 + 4×最可能 + 悲観) ÷ 6</span>。</li>
+      <li><b>工期压缩</b>：クラッシング（加资源，费钱）、ファストトラッキング（把串行改并行，有风险）。</li>
+      <li><b>见积</b>：ファンクションポイント法（按功能数量和复杂度）、類推見積り、COCOMO。</li>
+    </ul></div>
+    <div class="card"><h3>EVM 与工数 <span class="jp">EVM・工数</span></h3><ul>
+      <li><b>PV</b> 计划值、<b>EV</b> 已完成工作的价值、<b>AC</b> 实际成本。</li>
+      <li><span class="f">SV = EV − PV</span>（负 = 进度落后）；<span class="f">CV = EV − AC</span>（负 = 超预算）。</li>
+      <li><span class="f">SPI = EV / PV</span>、<span class="f">CPI = EV / AC</span>，小于 1 就是不好。</li>
+      <li><span class="f">EAC = BAC ÷ CPI</span>（按当前效率的完工总成本）。</li>
+      <li><b>工数（人月）</b> = 人数 × 月数。生产率 = 完成量 ÷ 投入人月；"剩余需要几人"按实际生产率反推。</li>
+    </ul></div>
+    <div class="card"><h3>服务管理 <span class="jp">サービスマネジメント</span></h3><ul>
+      <li><b>SLA</b>：提供方与顾客约定的服务水平（如可用率 99.9%）。</li>
+      <li><b>インシデント管理</b>：<b>尽快恢复服务</b>（临时办法也行）；<b>問題管理</b>：找<b>根本原因</b>防止再发。</li>
+      <li><b>変更管理</b>：评估影响与风险后批准变更；<b>リリース管理</b>：把批准的变更部署到生产；<b>構成管理</b>：CMDB 记录构成要素及关系。</li>
+      <li><b>サービスデスク</b>：用户的单一联系窗口（SPOC）。</li>
+      <li><b>备份</b>：フル、<b>差分</b>（自上次全备以来的变化 → 恢复 = 全备 + 最新差分）、<b>増分</b>（自上次任何备份以来 → 恢复 = 全备 + 全部增量）。</li>
+    </ul></div>
+    <div class="card"><h3>系统审计 <span class="jp">システム監査</span></h3><ul>
+      <li><b>监察人必须独立</b>于被审计部门（外观上和精神上）。</li>
+      <li>流程：计划 → 预备调查 → 本调查（收集<b>監査証拠</b>）→ 评价 → <b>向委托者（经营者）报告</b> → 跟进改善。</li>
+      <li>审计人只<b>提出改善建议（勧告）</b>，不亲自去改。</li>
+      <li><b>内部統制</b>：由经营者负责建立；<b>IT ガバナンス</b>：经营层对 IT 的统制。</li>
+    </ul></div>
+  </div>
+  <div class="quiz" data-day="4"></div>
+</section>
+
+<!-- ================= DAY 5 ================= -->
+<section id="d5" data-day="5">
+  <h2><span class="d">D5 · 12/22</span>经营战略 · 财务 · 系统战略 · 法务</h2>
+  <p class="lead">ストラテジ系约占科目 A 的 1/3，最考验日文术语。今天把术语和日文原词一一对上。</p>
+  <div class="grid2">
+    <div class="card"><h3>财务会计 <span class="jp">会計・財務</span></h3><ul>
+      <li><b>損益計算書（P/L）</b>：売上高 − 売上原価 = <b>売上総利益</b>；− 販管費 = <b>営業利益</b>；± 営業外損益 = <b>経常利益</b>；± 特別損益、税 = <b>当期純利益</b>。</li>
+      <li><b>貸借対照表（B/S）</b>：資産 = 負債 + 純資産。</li>
+      <li><b>損益分岐点売上高</b> <span class="f">= 固定費 ÷ (1 − 変動費率)</span>；变動费率 = 变動费 ÷ 销售额。</li>
+      <li><b>ROE</b> = 純利益 ÷ 自己資本；<b>ROA</b> = 利益 ÷ 総資産；<b>流動比率</b> = 流動資産 ÷ 流動負債（越高越安全）；<b>自己資本比率</b> = 自己資本 ÷ 総資産。</li>
+      <li><b>在庫評価</b>：先入先出法（先进的先出）、移動平均法；<b>減価償却</b> 定額法 = (取得价 − 残存价) ÷ 耐用年数。</li>
+    </ul></div>
+    <div class="card"><h3>分析工具 <span class="jp">分析手法</span></h3><ul>
+      <li><b>パレート図</b>：按大小排列 + 累计比例折线 → <b>ABC 分析</b>。</li>
+      <li><b>特性要因図</b>（鱼骨图）：结果与原因的关系；<b>散布図</b>：两变量相关；<b>管理図</b>：工序是否稳定；<b>ヒストグラム</b>：分布。</li>
+      <li><b>親和図</b>：把零散意见按相似性归类；<b>連関図</b>：复杂因果关系。</li>
+      <li><b>ブレーンストーミング</b>：禁止批评、追求数量、自由奔放、结合改进。</li>
+      <li><b>デシジョンツリー</b>：用期望值比较方案。</li>
+    </ul></div>
+    <div class="card"><h3>经营战略 <span class="jp">経営戦略</span></h3><ul>
+      <li><b>SWOT</b>：内部 = 強み・弱み；外部 = 機会・脅威。</li>
+      <li><b>PPM</b>：花形（高成长高份额）、<b>金のなる木</b>（低成长高份额，赚钱）、問題児（高成长低份额）、負け犬（双低）。</li>
+      <li><b>3C</b>：顧客・競合・自社；<b>4P</b>：Product・Price・Place・Promotion。</li>
+      <li><b>5 フォース</b>：新規参入、代替品、買い手の交渉力、売り手の交渉力、業界内の競争。</li>
+      <li><b>竞争地位</b>：リーダ、チャレンジャ、フォロワ（模仿）、ニッチャ（细分市场）。</li>
+      <li><b>BSC</b> 四视点：財務・顧客・業務プロセス・学習と成長。<b>KGI</b>（最终目标）← <b>KPI</b>（过程指标）← <b>CSF</b>（关键成功要素）。</li>
+      <li><b>プロダクトライフサイクル</b>：導入 → 成長 → 成熟（增长放缓、竞争激烈、要差异化）→ 衰退。</li>
+      <li><b>コアコンピタンス</b>、<b>ファブレス</b>（无工厂）、<b>OEM</b>（为他牌代工）、<b>M&amp;A</b>、<b>アライアンス</b>。</li>
+    </ul></div>
+    <div class="card"><h3>业务与系统战略 <span class="jp">システム戦略</span></h3><ul>
+      <li><b>ERP</b>（核心业务统合）、<b>CRM</b>（客户关系）、<b>SCM</b>（供应链）、<b>SFA</b>（销售支援）。</li>
+      <li><b>BPR</b>：从根本上重新设计业务流程；<b>BPM</b>：持续改善流程；<b>RPA</b>：软件机器人自动化定型作业。</li>
+      <li><b>云</b>：SaaS（提供应用）、PaaS（提供平台 / 中间件）、IaaS（提供服务器等基础设施）。</li>
+      <li><b>EA</b>：从全公司角度统一优化业务与系统。<b>SOA</b>：把功能做成服务组合。</li>
+      <li><b>采购流程</b>：<b>RFI</b>（请供应商提供信息）→ <b>RFP</b>（请供应商提出方案）→ 评估选定 → 合同。</li>
+      <li><b>ロングテール</b>、<b>デジタルトランスフォーメーション（DX）</b>、<b>IoT / AI / ビッグデータ</b>。</li>
+    </ul></div>
+    <div class="card"><h3>知识产权 <span class="jp">知的財産権</span></h3><ul>
+      <li><b>著作権</b>：保护程序（源代码 / 目标代码），<b>不保护</b>算法、编程语言、接口规约。创作即产生，无需申请。</li>
+      <li><b>職務著作</b>：员工在职务中制作 → 著作权归公司。<b>外包开发</b>：合同无约定 → 归<b>实际开发的受託方</b>。</li>
+      <li><b>特許権</b>（发明，出願から 20 年）、実用新案権、意匠権（外观设计）、<b>商標権</b>（商标，可更新）。</li>
+      <li><b>不正競争防止法 営業秘密</b>三要件：秘密管理性・有用性・非公知性。</li>
+      <li><b>OSS</b>：GPL 是コピーレフト（修改后再发布须同样公开源码）。</li>
+    </ul></div>
+    <div class="card"><h3>劳动与其他法规 <span class="jp">労働・その他</span></h3><ul>
+      <li><b>労働者派遣</b>：雇佣在派遣公司，<b>指挥命令由派遣先</b>。<b>請負</b>：<b>指挥命令由承包方自己</b>，发包方直接指挥 = <b>偽装請負</b>（违法）。</li>
+      <li><b>個人情報保護法</b>：要配慮個人情報（病历、犯罪记录等）取得须本人同意；第三者提供原则上要同意。</li>
+      <li><b>不正アクセス禁止法</b>：禁止冒用他人 ID 登录、助长行为。</li>
+      <li><b>下請法</b>：防止大公司压迫下包（付款期限 60 日以内等）。<b>PL 法</b>：产品缺陷造成损害的责任。</li>
+      <li><b>标准</b>：ISO 9001（品质）、14001（环境）、27001（信息安全 ISMS）。</li>
+    </ul></div>
+  </div>
+  <div class="quiz" data-day="5"></div>
+</section>
+
+<!-- ================= DAY 6 ================= -->
+<section id="d6" data-day="6">
+  <h2><span class="d">D6 · 12/23</span>全真模拟 + 复盘</h2>
+  <p class="lead">今天不学新东西，用官方题检验 5 天的成果，按本番时间和顺序来。</p>
+  <div class="grid2">
+    <div class="card"><h3>上午：限时模拟</h3>
+      <table class="tt">
+        <tr><th>09:30–11:00</th><td>IPA 样题<b>科目 A 60 问 / 90 分</b>（<a href="https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf" target="_blank" rel="noopener">问题 PDF</a>）。用答题卡，不查资料。</td></tr>
+        <tr><th>11:00–11:10</th><td>休息（和本番一样最长 10 分钟）</td></tr>
+        <tr><th>11:10–12:50</th><td>IPA 样题<b>科目 B 20 问 / 100 分</b>（<a href="https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_b_set_sample_qs.pdf" target="_blank" rel="noopener">问题 PDF</a>）。</td></tr>
+      </table>
+      <p style="font-size:14px;color:var(--muted)">故意放在 11:00 前后，和你考试当天的时段一致，提前适应。</p>
+    </div>
+    <div class="card"><h3>下午：对答案 + 回补</h3><ul>
+      <li>对答案（<a href="https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_ans.pdf" target="_blank" rel="noopener">A 解答</a> / <a href="https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_b_set_sample_ans.pdf" target="_blank" rel="noopener">B 解答</a>），按<b>领域</b>统计错题数。</li>
+      <li>错得最多的 2 个领域：回到本页对应 Day 重读知识点，再做该 Day 测验的错题。</li>
+      <li>晚上做 <a href="../#quiz-a">原页面科目 A 60 题</a> 中最弱领域的那部分，练日文题面。</li>
+      <li><b>判断标准</b>：A 和 B 都到 6 成就按计划走；某科低于 5 成，明天上午全部给那一科。</li>
+    </ul></div>
+  </div>
+  <div class="tip"><b>注意：</b>官方样题网上解析很多，如果你之前看过答案，分数会虚高，只当作节奏练习。还可以用 <a href="../#official">IPA 公开问题（令和 6–8 年度）</a>做额外模拟。</div>
+</section>
+
+<!-- ================= DAY 7 ================= -->
+<section id="d7" data-day="7">
+  <h2><span class="d">D7 · 12/24</span>冲刺题 + 收尾</h2>
+  <p class="lead">上午做下面 10 道综合冲刺题（偏难的伪代码 + 计算），然后把前 6 天所有错题重做一遍。下午过<a href="#confuse">易混淆对照</a>和<a href="../#formulas">公式速查</a>。晚上不学新东西。</p>
+  <div class="tip"><b>晚上清单：</b>确认受験票（确认邮件）和带照片的身份证件、考场地址与路线、出发时间（提前 30 分钟到）。22:30 前睡觉。</div>
+  <div class="quiz" data-day="7"></div>
+</section>
+
+<!-- ================= CONFUSE ================= -->
+<section id="confuse">
+  <h2>易混淆对照表</h2>
+  <p class="lead">考试最常拿来做干扰项的成对概念，D7 下午过一遍。</p>
+  <div class="card" style="overflow-x:auto">
+  <table class="tt cmp">
+    <tr><th>概念对</th><th>区别</th></tr>
+    <tr><td>WHERE / HAVING</td><td>WHERE 在分组前过滤行；HAVING 在 GROUP BY 后过滤组，可用 COUNT 等</td></tr>
+    <tr><td>ロールバック / ロールフォワード</td><td>前者用更新前ログ撤销未提交；后者从备份恢复后用更新後ログ重做已提交</td></tr>
+    <tr><td>共通鍵 / 公開鍵</td><td>前者同一把钥匙、快、n(n−1)/2 把；后者公钥加密私钥解密、2n 把</td></tr>
+    <tr><td>暗号化 / デジタル署名</td><td>加密用<b>接收者公钥</b>（保密）；签名用<b>发送者私钥</b>（证明本人、防篡改）</td></tr>
+    <tr><td>IDS / IPS / WAF</td><td>IDS 只检测报警；IPS 检测并阻断；WAF 专防 Web 应用层攻击（SQLi、XSS）</td></tr>
+    <tr><td>スタブ / ドライバ</td><td>スタブ代替被调用的<b>下位</b>模块；ドライバ代替调用方<b>上位</b>模块</td></tr>
+    <tr><td>同値分割 / 境界値分析</td><td>前者每个等价类取一个代表值；后者专取边界及其两侧</td></tr>
+    <tr><td>インシデント管理 / 問題管理</td><td>前者尽快恢复服务；后者找根本原因防再发</td></tr>
+    <tr><td>差分 / 増分バックアップ</td><td>差分：恢复 = 全备 + 最新差分；増分：恢复 = 全备 + 所有增量（备份快、恢复慢）</td></tr>
+    <tr><td>クラッシング / ファストトラッキング</td><td>前者追加资源缩短工期；后者把串行作业并行化</td></tr>
+    <tr><td>SPI / CPI</td><td>SPI = EV/PV 看进度；CPI = EV/AC 看成本；都是 &lt;1 表示不好</td></tr>
+    <tr><td>派遣 / 請負</td><td>派遣：派遣先指挥；請負：承包方自己指挥，发包方指挥即偽装請負</td></tr>
+    <tr><td>RFI / RFP</td><td>RFI 收集信息；RFP 请求具体提案</td></tr>
+    <tr><td>SaaS / PaaS / IaaS</td><td>应用 / 平台（OS + 中间件）/ 基础设施（服务器、网络）</td></tr>
+    <tr><td>BPR / BPM</td><td>BPR 根本性重新设计；BPM 持续改善</td></tr>
+    <tr><td>花形 / 金のなる木</td><td>花形高成长高份额（还要投资）；金のなる木低成长高份额（现金来源）</td></tr>
+    <tr><td>フェールセーフ / フェールソフト / フールプルーフ</td><td>故障时转安全侧 / 故障时降级继续 / 防止人的误操作</td></tr>
+    <tr><td>職務著作 / 外包著作</td><td>员工职务作品归公司；外包合同无约定则归开发方（受託者）</td></tr>
+  </table>
+  </div>
+</section>
+
+<!-- ================= EXAM DAY ================= -->
+<section id="exam-day">
+  <h2>考试当天（12/25）</h2>
+  <div class="grid2">
+    <div class="card"><h3>时间线</h3><ul>
+      <li>早饭正常吃，出发前只看易混淆表和公式表，<b>不做新题</b>。</li>
+      <li>10:30 前到考场，办完手续。</li>
+      <li>11:00 科目 A（90 分）→ 最长 10 分休息 → 科目 B（100 分），约 14:20 结束。<b>中途饿会影响科目 B</b>，开考前吃点东西。</li>
+    </ul></div>
+    <div class="card"><h3>答题技巧</h3><ul>
+      <li><b>科目 A</b>：每题平均 1.5 分钟。第一遍只做有把握的，不会的标记跳过，留 15 分钟回头。<b>不要空题</b>，没有倒扣分。</li>
+      <li><b>科目 B</b>：先做 4 道安全题，再做算法。每题动笔画追踪表。</li>
+      <li>选项相近时（如 15 / 16）回头检查循环边界。</li>
+      <li>CBT 用的是电脑屏幕，会发草稿纸（メモ用紙）和笔，不能带自己的。</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ================= LINKS ================= -->
+<section id="links">
+  <h2>题源链接</h2>
+  <div class="links">
+    <a class="card" href="../"><b>FE 学习资料与题库（原页面）</b><p>十大领域速查、公式速查、科目 A 60 题 + 科目 B 12 题（日文题面）</p></a>
+    <a class="card" href="https://www.fe-siken.com/fekakomon.php" target="_blank" rel="noopener"><b>過去問道場（基本情報技術者試験ドットコム）</b><p>历年真题可按分野抽题，每题有详细日文解说。每天下午刷题用</p></a>
+    <a class="card" href="https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_b_set_sample_qs.pdf" target="_blank" rel="noopener"><b>IPA 科目 B 样题（PDF）</b><p>附擬似言語仕様说明，D3 开始前先读一遍规则页</p></a>
+    <a class="card" href="https://www.ipa.go.jp/shiken/kubun/fe.html" target="_blank" rel="noopener"><b>IPA 基本情報技術者試験 官方页</b><p>试验要纲、出题范围、公开问题入口</p></a>
+  </div>
+</section>
+
+<footer>FE 零基础 7 天冲刺 · 题目为原创练习，作答记录只保存在本机浏览器 · <a href="../">返回原页面</a></footer>
+</main>
+</div>
+</div>
+
+<script>
+// d: day, t: tag, q: question, c: code, o: options, a: answer index, e: explanation
+var Q = [
+// ===== Day 1 =====
+{d:1,t:'进制',q:'16 进制数 2A 用 10 进制表示是多少？',o:['32','40','42','52'],a:2,e:'2 × 16 + A(10) = 32 + 10 = 42。'},
+{d:1,t:'补数',q:'用 8 位 2 的补数（2の補数）表示的位串 11111100，对应的 10 进制数是多少？',o:['−3','−4','−124','252'],a:1,e:'最高位是 1 → 负数。取反得 00000011，再加 1 得 00000100 = 4，所以是 −4。\n252 是把它当无符号数读的结果，是陷阱。'},
+{d:1,t:'进制',q:'2 进制小数 0.101 用 10 进制表示是多少？',o:['0.5','0.625','0.75','0.875'],a:1,e:'小数点后各位的权重是 0.5、0.25、0.125。0.5 + 0.125 = 0.625。'},
+{d:1,t:'移位',q:'8 位无符号数 00010110 逻辑左移 2 位后，10 进制值是多少？',o:['11','44','88','176'],a:2,e:'00010110 = 22。左移 1 位 ×2，左移 2 位 ×4，22 × 4 = 88（01011000）。'},
+{d:1,t:'逻辑运算',q:'10110011 XOR 11110000 的结果是哪一个？',o:['10110000','01000011','11110011','01001100'],a:1,e:'XOR 是"不同为 1"。高 4 位 1011 与 1111 → 0100；低 4 位 0011 与 0000 → 0011。结果 01000011。\n规律：和 1 做 XOR 等于反转该位，和 0 做 XOR 保持不变。'},
+{d:1,t:'逻辑运算',q:'与 NOT (A AND B) 等价的逻辑式是哪一个？（ド・モルガンの法則）',o:['(NOT A) AND (NOT B)','(NOT A) OR (NOT B)','A OR B','NOT (A OR B)'],a:1,e:'德摩根定律：NOT(A AND B) = NOT A OR NOT B。取反时 AND 和 OR 互换。'},
+{d:1,t:'组合',q:'从 6 人中选出 2 人担任委员（不区分职位），有多少种选法？',o:['12 种','15 种','30 种','36 种'],a:1,e:'不区分顺序用组合：6C2 = 6 × 5 ÷ 2 = 15。\n如果区分"委员长、副委员长"，才是排列 6P2 = 30。'},
+{d:1,t:'信息量',q:'要用二进制编码区分 200 种不同的商品，最少需要几位？',o:['7 位','8 位','9 位','200 位'],a:1,e:'7 位只能表示 2⁷ = 128 种，不够；8 位可表示 256 种 ≥ 200。'},
+{d:1,t:'数据结构',q:'对二分探索木进行哪种遍历，可以按升序取出所有值？',o:['前序遍历（行きがけ順）','中序遍历（通りがけ順）','后序遍历（帰りがけ順）','层次遍历（幅優先）'],a:1,e:'二分探索木满足"左 < 根 < 右"，按 左 → 根 → 右 的中序遍历，正好是升序。'},
+{d:1,t:'CPU',q:'时钟频率 2 GHz、平均每条指令需要 4 个时钟周期的 CPU，性能约为多少 MIPS？',o:['50','250','500','8,000'],a:2,e:'每秒执行的指令数 = 2 × 10⁹ ÷ 4 = 5 × 10⁸ = 500 × 10⁶，即 500 MIPS。'},
+{d:1,t:'缓存',q:'缓存访问时间 5 ns，主存访问时间 50 ns，缓存命中率 80%。实效访问时间是多少？',o:['14 ns','15 ns','27.5 ns','41 ns'],a:0,e:'0.8 × 5 + 0.2 × 50 = 4 + 10 = 14 ns。\n41 ns 是把命中率和未命中率弄反的结果。'},
+{d:1,t:'可用率',q:'把两台稼働率都是 0.9 的装置并联（只要有一台在运行，系统就能运行），整个系统的稼働率是多少？',o:['0.81','0.90','0.95','0.99'],a:3,e:'并联：1 − (1 − 0.9)(1 − 0.9) = 1 − 0.01 = 0.99。\n0.81 是串联的结果。'},
+{d:1,t:'RAID',q:'把相同数据同时写入 2 台磁盘，一台坏了也能继续使用，这种 RAID 级别是哪一个？',o:['RAID0','RAID1','RAID5','RAID6'],a:1,e:'RAID1 = ミラーリング（镜像），可用容量只有一半。RAID0 是条带化无冗余，RAID5 / 6 是奇偶校验。'},
+{d:1,t:'虚拟内存',q:'主存有 3 个页框（初始为空），页面按 1, 2, 3, 1, 4, 2 的顺序访问。采用 LRU 置换时，共发生多少次页面错误（ページフォールト）？（含最初装入）',o:['3 次','4 次','5 次','6 次'],a:2,e:'1、2、3 → 3 次缺页（装入）。\n访问 1 → 命中。\n访问 4 → 缺页，换出最久未使用的 2 → [1, 3, 4]，第 4 次。\n访问 2 → 缺页，此时最久未用的是 3 → 换出 3，第 5 次。\n共 5 次。（如果是 FIFO：4 换出 1，然后 2 命中，只有 4 次。）'},
+{d:1,t:'多媒体',q:'1920 × 1080 像素、每像素 24 位颜色的图像，不压缩时的数据量约为多少？',o:['约 2 MB','约 6 MB','约 16 MB','约 50 MB'],a:1,e:'1920 × 1080 = 2,073,600 像素；24 位 = 3 字节；2,073,600 × 3 ≈ 6,220,800 字节 ≈ 6 MB。\n约 50 MB 是忘了除以 8（按位算）的结果。'},
+// ===== Day 2 =====
+{d:2,t:'正规化',q:'从第 2 正規形变为第 3 正規形时，要消除的是哪一种依赖？',o:['重复组','部分函数依赖（部分関数従属）','传递函数依赖（推移的関数従属）','多值依赖'],a:2,e:'1NF：消除重复组；2NF：消除部分函数依赖；3NF：消除传递函数依赖（非键属性 → 非键属性）。'},
+{d:2,t:'SQL',q:'要找出"员工人数超过 5 人的部门"，正确的 SQL 是哪一个？',o:['SELECT 部門 FROM 社員 WHERE COUNT(*) > 5 GROUP BY 部門','SELECT 部門 FROM 社員 GROUP BY 部門 HAVING COUNT(*) > 5','SELECT 部門 FROM 社員 GROUP BY 部門 WHERE COUNT(*) > 5','SELECT 部門 FROM 社員 ORDER BY COUNT(*) > 5'],a:1,e:'对分组后的结果加条件必须用 HAVING，且写在 GROUP BY 之后。WHERE 中不能使用 COUNT 等集計関数。'},
+{d:2,t:'SQL',q:'条件 名前 LIKE \'山%\' 能匹配下列哪个值？',o:['本山','小山田','山本','青山'],a:2,e:'% 表示任意 0 个以上字符，\'山%\' 表示"以山开头"。只有"山本"符合。\n如果是 \'%山%\'（包含山）则四个都匹配。'},
+{d:2,t:'数据库',q:'外部キー（外键）约束的主要作用是什么？',o:['加快检索速度','保证参照整合性（引用的数据必须存在）','保证每一行都不重复','对数据进行加密'],a:1,e:'外键保证"被引用的主键值一定存在"，例如订单表的顾客编号必须在顾客表中存在。'},
+{d:2,t:'事务恢复',q:'数据库所在磁盘损坏，已从备份恢复。接下来要把备份之后"已提交"的事务结果恢复回来，应如何做？',o:['用更新前ログ进行ロールバック','用更新後ログ进行ロールフォワード','用更新前ログ进行ロールフォワード','重新启动数据库即可'],a:1,e:'磁盘故障 → 先恢复备份，再用更新後ログ（after image）把已提交的事务重做一遍 = ロールフォワード。\nロールバック是用更新前ログ撤销未提交事务。'},
+{d:2,t:'事务',q:'事务的 ACID 特性中，"原子性（Atomicity）"的含义是什么？',o:['事务要么全部执行，要么全部不执行','提交后的结果不会丢失','并行执行的事务互不干扰','事务前后数据保持一致'],a:0,e:'原子性 = 全做或全不做。"提交后不丢失"是耐久性，"互不干扰"是独立性，"前后一致"是一致性。'},
+{d:2,t:'子网',q:'IPv4 网络 172.16.5.0/27 中，可分配给主机的地址有多少个？',o:['14','30','32','62'],a:1,e:'主机部 = 32 − 27 = 5 位，2⁵ = 32 个地址，再减去网络地址和广播地址 = 30 个。'},
+{d:2,t:'子网',q:'子网掩码 255.255.255.192 用前缀长度表示是哪一个？',o:['/24','/25','/26','/27'],a:2,e:'192 = 11000000，前 3 个八位组 24 位 + 2 位 = 26 位，即 /26。\n记住：128 → /25，192 → /26，224 → /27，240 → /28。'},
+{d:2,t:'协议',q:'根据 IP 地址查询对应 MAC 地址的协议是哪一个？',o:['DNS','DHCP','ARP','NTP'],a:2,e:'ARP：IP → MAC。DNS：域名 → IP。DHCP：自动分配 IP。NTP：时间同步。'},
+{d:2,t:'网络设备',q:'工作在网络层，根据 IP 地址为数据包选择路径并转发的设备是哪一个？',o:['リピータ','スイッチングハブ','ルータ','ブリッジ'],a:2,e:'ルータ = 第 3 层（IP 地址）。スイッチ / ブリッジ = 第 2 层（MAC 地址）。リピータ = 第 1 层（信号放大）。'},
+{d:2,t:'传输时间',q:'用 100 Mbps、传输效率 80% 的线路传送 1 GB 的文件，大约需要多少秒？（1 GB = 10⁹ 字节）',o:['12.5 秒','80 秒','100 秒','125 秒'],a:2,e:'1 GB = 8 × 10⁹ 位 = 8,000 Mbit。实际速度 = 100 × 0.8 = 80 Mbps。8,000 ÷ 80 = 100 秒。\n12.5 秒是忘了 ×8；80 秒是忘了传输效率。'},
+{d:2,t:'数字签名',q:'关于数字签名（デジタル署名），正确的是哪一个？',o:['发送者用接收者的公钥生成签名','发送者用自己的私钥生成签名，接收者用发送者的公钥验证','接收者用自己的私钥验证签名','签名用于对邮件正文进行加密保密'],a:1,e:'签名 = 发送者私钥签、发送者公钥验 → 证明"确实是本人发的"且"没被篡改"。签名本身不负责保密。'},
+{d:2,t:'加密',q:'10 个人之间两两用共通鍵加密通信，彼此的密钥都不相同，总共需要多少把密钥？',o:['20 把','45 把','90 把','100 把'],a:1,e:'共通鍵：n(n − 1) ÷ 2 = 10 × 9 ÷ 2 = 45 把。\n如果用公開鍵方式，每人一对，共 20 把。'},
+{d:2,t:'攻击',q:'CSRF（クロスサイトリクエストフォージェリ）的说明是哪一个？',o:['在输入框中注入 SQL 语句，非法操作数据库','让已登录的用户在不知情的情况下，向网站发送攻击者伪造的请求','在网页中嵌入脚本，在其他用户的浏览器上执行','利用大量请求使服务器无法提供服务'],a:1,e:'CSRF 利用用户已登录的状态，诱导其浏览器发送伪造请求（如转账、改密码）。\n第 1 项是 SQL インジェクション，第 3 项是 XSS，第 4 项是 DoS。'},
+{d:2,t:'网络安全',q:'在内部网络与互联网之间设置的、用于放置公开 Web 服务器等的隔离区域叫什么？',o:['VPN','DMZ','VLAN','NAT'],a:1,e:'DMZ（非武装地带）：外部可访问公开服务器，但即使被攻破也不能直接进入内网。'},
+{d:2,t:'攻击',q:'攻击者用从其他网站泄露的 ID 和密码组合，在别的网站反复尝试登录。这是哪种攻击？',o:['ブルートフォース攻撃','辞書攻撃','パスワードリスト攻撃','リバースブルートフォース攻撃'],a:2,e:'パスワードリスト攻撃 利用"多个网站使用同一密码"的习惯。对策：不重复使用密码、启用多要素認証。\nブルートフォース = 穷举所有组合；辞書攻撃 = 用常见单词；リバース = 固定密码换 ID。'},
+// ===== Day 3 (科目B) =====
+{d:3,t:'循环',q:'执行下面的程序后，n 的值是多少？',c:'整数型: x ← 1\n整数型: n ← 0\nwhile (x < 50)\n  x ← x × 3\n  n ← n + 1\nendwhile',o:['3','4','5','81'],a:1,e:'追踪：x=1→3(n=1)→9(n=2)→27(n=3)→81(n=4)。此时 81 < 50 为假，循环结束。n = 4。\n81 是 x 的值，不是 n。'},
+{d:3,t:'循环',q:'执行下面的程序后，a 的值是多少？',c:'整数型: a ← 48\n整数型: b ← 18\n整数型: r\nwhile (b ≠ 0)\n  r ← a mod b\n  a ← b\n  b ← r\nendwhile',o:['3','6','12','18'],a:1,e:'这是求最大公约数的辗转相除法（ユークリッドの互除法）。\n48 mod 18 = 12 → a=18, b=12\n18 mod 12 = 6 → a=12, b=6\n12 mod 6 = 0 → a=6, b=0，结束。a = 6。'},
+{d:3,t:'数组',q:'数组 A = {1, 2, 3, 4, 5}，n = 5。执行下面程序后 A 的内容是哪一个？',c:'for (i を 1 から n ÷ 2 まで 1 ずつ増やす)\n  tmp ← A[i]\n  A[i] ← A[n − i + 1]\n  A[n − i + 1] ← tmp\nendfor',o:['{5, 4, 3, 2, 1}','{5, 2, 3, 4, 1}','{1, 2, 3, 4, 5}','{2, 1, 4, 3, 5}'],a:0,e:'n ÷ 2 = 2（整除），循环 i = 1, 2。\ni=1：A[1] 与 A[5] 交换 → {5,2,3,4,1}\ni=2：A[2] 与 A[4] 交换 → {5,4,3,2,1}\n这是数组反转。'},
+{d:3,t:'排序',q:'数组 A = {5, 3, 8, 1}。执行下面程序（冒泡排序的 1 趟）后，A 是哪一个？',c:'for (i を 1 から 3 まで 1 ずつ増やす)\n  if (A[i] > A[i + 1])\n    A[i] と A[i + 1] を入れ替える\n  endif\nendfor',o:['{1, 3, 5, 8}','{3, 5, 1, 8}','{3, 1, 5, 8}','{5, 3, 1, 8}'],a:1,e:'i=1：5 > 3 → 交换 → {3,5,8,1}\ni=2：5 > 8 否 → 不变\ni=3：8 > 1 → 交换 → {3,5,1,8}\n一趟只保证最大值 8 到了末尾，还没完全排好。'},
+{d:3,t:'搜索',q:'A = {4, 9, 2, 9, 7}，调用 search(A, 9) 的返回值是多少？',c:'○整数型: search(整数型の配列: A, 整数型: x)\n  整数型: i\n  for (i を 1 から A の要素数 まで 1 ずつ増やす)\n    if (A[i] = x)\n      return i\n    endif\n  endfor\n  return −1',o:['2','4','−1','9'],a:0,e:'从下标 1 开始找，A[2] = 9 时立即 return 2，后面的 A[4] 不会再检查。注意数组下标从 1 开始。'},
+{d:3,t:'二分搜索',q:'A = {1, 3, 5, 7, 9, 11, 13, 15}（8 个元素），x = 13。程序返回的 cnt（比较次数）是多少？',c:'整数型: low ← 1, high ← 8, mid, cnt ← 0\nwhile (low ≤ high)\n  mid ← (low + high) ÷ 2\n  cnt ← cnt + 1\n  if (A[mid] = x)\n    return cnt\n  elseif (A[mid] < x)\n    low ← mid + 1\n  else\n    high ← mid − 1\n  endif\nendwhile\nreturn −1',o:['2','3','4','7'],a:1,e:'第 1 次：mid = (1+8)÷2 = 4，A[4]=7 < 13 → low=5\n第 2 次：mid = (5+8)÷2 = 6，A[6]=11 < 13 → low=7\n第 3 次：mid = (7+8)÷2 = 7，A[7]=13 → 找到，return 3。'},
+{d:3,t:'递归',q:'调用 f(352) 的返回值是多少？',c:'○整数型: f(整数型: n)\n  if (n ≤ 0)\n    return 0\n  endif\n  return (n mod 10) + f(n ÷ 10)',o:['3','10','35','352'],a:1,e:'f(352) = 2 + f(35) = 2 + 5 + f(3) = 2 + 5 + 3 + f(0) = 10。\n这是求各位数字之和。'},
+{d:3,t:'递归',q:'调用 fib(6) 的返回值是多少？',c:'○整数型: fib(整数型: n)\n  if (n ≤ 2)\n    return 1\n  endif\n  return fib(n − 1) + fib(n − 2)',o:['5','6','8','13'],a:2,e:'斐波那契数列：fib(1)=1, fib(2)=1, fib(3)=2, fib(4)=3, fib(5)=5, fib(6)=8。'},
+{d:3,t:'二维数组',q:'A 是 3×3 的二维数组 {{1,2,3},{4,5,6},{7,8,9}}（A[行][列]）。执行后 s 是多少？',c:'整数型: s ← 0\nfor (i を 1 から 3 まで 1 ずつ増やす)\n  for (j を 1 から 3 まで 1 ずつ増やす)\n    if (i < j)\n      s ← s + A[i][j]\n    endif\n  endfor\nendfor',o:['11','15','19','26'],a:0,e:'i < j 是对角线右上方的元素：A[1][2]=2, A[1][3]=3, A[2][3]=6，合计 11。\n15 是对角线之和，19 是左下（i > j），26 是右上含对角线。'},
+{d:3,t:'字符串',q:'执行后 s 的值是哪一个？（"+" 表示字符串连接）',c:'整数型: n ← 13\n文字列型: s ← ""\nwhile (n > 0)\n  s ← (n mod 2 を文字にしたもの) + s\n  n ← n ÷ 2\nendwhile',o:['"1011"','"1101"','"0111"','"1110"'],a:1,e:'把新的位接在 s 的前面：\n13 mod 2=1 → s="1", n=6\n6 mod 2=0 → s="01", n=3\n3 mod 2=1 → s="101", n=1\n1 mod 2=1 → s="1101", n=0\n13 的 2 进制是 1101。如果接在后面，会得到反过来的 "1011"。'},
+{d:3,t:'安全',q:'某公司员工把存有客户信息的 USB 存储带回家后丢失。按照信息安全的要求，这名员工首先应该做什么？',o:['自己先找几天，找不到再报告','立即按公司规定向上级和信息安全负责人报告','直接联系所有客户道歉','什么都不做，因为 USB 里的文件不一定会被看到'],a:1,e:'事故发生时首先按规定"迅速报告"，由组织判断影响范围和对应（通知客户、报告监管机构等）。个人隐瞒或擅自处理都会扩大损失。'},
+{d:3,t:'安全',q:'某部门多名系统管理员共用一个管理员账号。从安全角度看，最主要的问题是什么？',o:['账号数量少，节省许可证费用','无法从日志中确定是谁进行了哪项操作','管理员之间沟通变少','密码太难记'],a:1,e:'共用账号使操作者无法特定，失去責任追跡性（可追溯性）。对策：每人分配个人账号，按最小权限授予管理员权限，并保留操作日志。'},
+// ===== Day 4 =====
+{d:4,t:'测试',q:'在测试下位模块时，代替尚未完成的上位模块、负责调用被测模块的测试用程序叫什么？',o:['スタブ','ドライバ','デバッガ','コンパイラ'],a:1,e:'ドライバ 代替"调用方（上位）"；スタブ 代替"被调用方（下位）"。\n自底向上测试（ボトムアップ）用ドライバ，自顶向下测试（トップダウン）用スタブ。'},
+{d:4,t:'测试',q:'某输入项的有效范围是 1 ≤ x ≤ 100（整数）。用境界値分析选取测试数据，最适切的是哪一组？',o:['1, 50, 100','0, 1, 100, 101','−1, 50, 101','50, 100, 150'],a:1,e:'边界值分析取每个边界及其两侧：下界 0（无效）/ 1（有效），上界 100（有效）/ 101（无效）。'},
+{d:4,t:'测试',q:'对 "if (x > 0 and y > 0) 处理1 else 处理2" 进行判定網羅（分岐網羅）测试，最少需要几个测试用例？',o:['1 个','2 个','3 个','4 个'],a:1,e:'判定網羅只要求判断结果"真"和"假"各至少一次，2 个用例即可（如 x=1,y=1 和 x=−1,y=1）。\n複数条件網羅才需要所有条件组合 4 个。'},
+{d:4,t:'设计',q:'关于模块的结合度（結合度），最理想（最弱）的是哪一种？',o:['内容結合','共通結合','制御結合','データ結合'],a:3,e:'结合度越弱，模块越独立，越好维护。データ結合（只通过参数传递必要的数据）最理想；内容結合（直接改别的模块内部）最差。'},
+{d:4,t:'敏捷',q:'スクラム中，以 1–4 周为周期、反复进行计划→开发→评审的时间单位叫什么？',o:['スプリント','イテレーションレビュー','マイルストーン','フェーズ'],a:0,e:'スクラム 的开发周期称为スプリント。每次スプリント前有计划会议，每天有デイリースクラム，结束时有レビューとレトロスペクティブ。'},
+{d:4,t:'开发',q:'テスト駆動開発（TDD）的说明是哪一个？',o:['在全部编码完成后集中编写测试用例','先编写测试代码，再编写能通过测试的程序代码','由两名程序员共用一台电脑进行开发','不改变程序外部行为的情况下改善内部结构'],a:1,e:'TDD 是"测试先行"。第 3 项是ペアプログラミング，第 4 项是リファクタリング。'},
+{d:4,t:'关键路径',q:'作业关系如下：A 3 天（无前置）、B 4 天（无前置）、C 5 天（前置 A）、D 2 天（前置 A 和 B）、E 3 天（前置 C 和 D）。整个项目最短工期是多少天？',o:['8 天','9 天','11 天','17 天'],a:2,e:'路径：A→C→E = 3+5+3 = 11；A→D→E = 3+2+3 = 8；B→D→E = 4+2+3 = 9。\n最长路径 11 天就是关键路径（A→C→E），也是最短工期。17 天是把所有作业相加的错误答案。'},
+{d:4,t:'关键路径',q:'接上题，作业 D 最多可以推迟几天开始，而不影响整个项目的工期？',o:['0 天','1 天','2 天','3 天'],a:2,e:'D 最早开始 = max(A 结束 3, B 结束 4) = 第 4 天，最早结束第 6 天。\nE 最早开始 = max(C 结束 8, D 结束 6) = 第 8 天，所以 D 最晚结束可以到第 8 天，最晚开始第 6 天。\n余裕 = 6 − 4 = 2 天。'},
+{d:4,t:'EVM',q:'某时间点 PV = 200 万日元，EV = 160 万日元，AC = 200 万日元。项目状态是哪一个？',o:['进度提前，成本节约','进度落后，成本超支','进度落后，成本节约','进度提前，成本超支'],a:1,e:'SV = EV − PV = −40（负 → 进度落后）；CV = EV − AC = −40（负 → 成本超支）。\nSPI = 0.8，CPI = 0.8，都小于 1。'},
+{d:4,t:'工数',q:'某项目计划总工数 60 人月。前 2 个月由 10 人进行，只完成了全体的 25%。按此实际生产率，要在剩下的 3 个月内完成剩余部分，需要多少人？',o:['10 人','15 人','20 人','25 人'],a:2,e:'投入 2 × 10 = 20 人月，完成 25% → 按实际生产率全体需要 20 ÷ 0.25 = 80 人月。\n剩余 75% = 60 人月，3 个月完成 → 60 ÷ 3 = 20 人。\n陷阱：按计划的 60 人月算剩余 45 人月 ÷ 3 = 15 人。'},
+{d:4,t:'进度',q:'ファストトラッキング 的说明是哪一个？',o:['追加人员等资源来缩短工期','把原本按顺序进行的作业部分并行进行来缩短工期','减少项目范围来缩短工期','延长项目的截止日期'],a:1,e:'ファストトラッキング = 并行化（有返工风险）；クラッシング = 追加资源（增加成本）。'},
+{d:4,t:'备份',q:'每周日进行全备份（フルバックアップ），周一到周四每天进行増分バックアップ。周五早上磁盘故障，恢复到周四晚上的状态需要哪些备份？',o:['周日全备 + 周四的增量备份','周日全备 + 周一至周四全部增量备份','只需周四的增量备份','周一至周四全部增量备份（不需要全备）'],a:1,e:'増分 只保存"上次任何备份以来"的变化，所以要全备 + 每一天的增量依次恢复。\n如果是差分バックアップ（自上次全备以来的变化），只需全备 + 周四的差分。'},
+{d:4,t:'服务管理',q:'发生系统故障导致服务中断时，インシデント管理 最优先的目标是什么？',o:['查明故障的根本原因','尽快恢复服务（包括临时措施）','修改程序防止再次发生','评估变更的影响范围'],a:1,e:'インシデント管理：先让业务能继续（即使是临时绕过）。查根本原因、防止再发属于問題管理。'},
+{d:4,t:'审计',q:'关于系统审计人（システム監査人），适切的是哪一个？',o:['应由被审计部门的负责人兼任，以便了解业务','应独立于被审计对象，并向审计委托者（经营者）报告结果','发现问题时应亲自修改系统','只需要审计硬件设备'],a:1,e:'审计人必须保持独立性，审计结果报告给委托者（通常是经营者），对问题只提出改善建议，不亲自修改。'},
+// ===== Day 5 =====
+{d:5,t:'损益分岐',q:'固定费 400 万日元，变动费率 60%。损益分岐点销售额是多少？',o:['640 万日元','667 万日元','1,000 万日元','1,600 万日元'],a:2,e:'损益分岐点 = 固定费 ÷ (1 − 变动费率) = 400 ÷ 0.4 = 1,000 万日元。\n667 是错用 400 ÷ 0.6 的结果。'},
+{d:5,t:'财务',q:'销售额 1,000、销售原价 600、销售费及一般管理费（販管費）250、营业外收益 30（单位：万日元）。営業利益是多少？',o:['120','150','180','400'],a:1,e:'売上総利益 = 1,000 − 600 = 400；営業利益 = 400 − 250 = 150。\n180 是再加营业外收益后的経常利益，400 是売上総利益。'},
+{d:5,t:'财务',q:'当期纯利益 50，自己資本 500，総資産 1,000（单位：百万日元）。ROE 是多少？',o:['5%','10%','20%','50%'],a:1,e:'ROE = 当期纯利益 ÷ 自己資本 = 50 ÷ 500 = 10%。\n5% 是 ROA（÷ 総資産）。'},
+{d:5,t:'在库',q:'月初库存 10 个（单价 100 日元），月中进货 10 个（单价 120 日元），之后出库 15 个。按先入先出法，出库成本是多少？',o:['1,600 日元','1,650 日元','1,700 日元','1,800 日元'],a:0,e:'先进的先出：先出月初的 10 个 × 100 = 1,000，再出进货的 5 个 × 120 = 600，合计 1,600。\n1,650 是移動平均法（平均单价 110 × 15）的结果。'},
+{d:5,t:'PPM',q:'PPM 中，市场成长率低、但相对市场份额高的事业叫什么？',o:['花形','金のなる木','問題児','負け犬'],a:1,e:'金のなる木：市场已成熟不需大量投资，但份额高能稳定赚钱，是资金来源。\n花形 = 高成长高份额；問題児 = 高成长低份额；負け犬 = 双低。'},
+{d:5,t:'经营战略',q:'下列哪一项不属于ポーターの 5 フォース（五力分析）？',o:['新規参入の脅威','代替品の脅威','買い手の交渉力','自社の技術力'],a:3,e:'5 フォース：新規参入の脅威、代替品の脅威、買い手の交渉力、売り手の交渉力、業界内の競争。是分析行业外部环境的，不包括自社的能力。'},
+{d:5,t:'BSC',q:'バランススコアカード（BSC）的四个视点中，不包括哪一个？',o:['財務','顧客','業務プロセス','競合他社'],a:3,e:'BSC 的四个视点：財務、顧客、業務プロセス、学習と成長。'},
+{d:5,t:'QC',q:'把某问题（特性）与造成它的各种原因的关系，用鱼骨形状整理出来的图叫什么？',o:['パレート図','特性要因図','散布図','管理図'],a:1,e:'特性要因図（フィッシュボーン図）用于整理原因。パレート図 用于找出主要问题（ABC 分析），散布図 看两个变量的相关，管理図 判断工序是否稳定。'},
+{d:5,t:'营销',q:'プロダクトライフサイクル 中，销量增长放缓、竞争最激烈、需要通过差异化维持份额的阶段是哪一个？',o:['導入期','成長期','成熟期','衰退期'],a:2,e:'成熟期：市场饱和，增长放缓，各家拼差异化和成本。\n成長期是销量快速增加、新竞争者陆续进入的阶段。'},
+{d:5,t:'云',q:'SaaS 的说明是哪一个？',o:['通过网络提供软件（应用程序）的功能','通过网络提供 OS 和中间件等应用运行平台','通过网络提供服务器、存储等基础设施','在自己公司内部建设和运营服务器'],a:0,e:'SaaS = 应用；PaaS = 平台；IaaS = 基础设施；第 4 项是オンプレミス。'},
+{d:5,t:'采购',q:'在系统采购中，为了了解可用的技术和产品，先请多家供应商提供信息的文件是哪一个？',o:['RFI','RFP','SLA','NDA'],a:0,e:'RFI（情報提供依頼書）用来收集信息；之后发 RFP（提案依頼書）请供应商提出具体方案。SLA 是服务水平协议，NDA 是保密协议。'},
+{d:5,t:'著作权',q:'A 公司委托 B 公司开发程序，合同中对著作权归属没有任何约定。该程序的著作权原则上属于谁？',o:['委托方 A 公司','开发方 B 公司','A 公司与 B 公司共有','实际编写代码的 B 公司员工个人'],a:1,e:'外包开发时，若无约定，著作权属于实际创作的受託方 B 公司（B 公司员工的职务作品归 B 公司）。所以委托方如需著作权，必须在合同中写明转让。'},
+{d:5,t:'法务',q:'不正競争防止法中，作为"営業秘密"受保护的三个要件中，不包括哪一个？',o:['秘密管理性','有用性','非公知性','新規性'],a:3,e:'営業秘密三要件：秘密管理性（作为秘密在管理）、有用性（对经营有用）、非公知性（未公开）。新規性是专利的要件。'},
+{d:5,t:'劳动',q:'在请负合同（請負契約）中，对现场工作人员进行业务指挥命令的应该是谁？',o:['发包方（注文者）','承包方（請負事業者）','发包方和承包方共同','工作人员自行决定'],a:1,e:'請負：承包方自己指挥自己的员工完成工作。发包方直接指挥承包方员工即为"偽装請負"，违法。\n労働者派遣则是由派遣先指挥命令。'},
+{d:5,t:'OSS',q:'关于 GPL 许可的开源软件，适切的是哪一个？',o:['可以修改后以闭源形式再发布','修改后再发布时，必须以 GPL 公开源代码','禁止商业使用','使用时必须向作者支付许可费'],a:1,e:'GPL 是コピーレフト型：修改后再发布必须同样以 GPL 公开源代码。GPL 不禁止商业使用，也不要求付费。'},
+// ===== Day 7 =====
+{d:7,t:'插入排序',q:'A = {4, 2, 5, 1}。执行下面的插入排序，标有 ★ 的行总共执行了几次？',c:'for (i を 2 から 4 まで 1 ずつ増やす)\n  x ← A[i]\n  j ← i − 1\n  while (j ≥ 1 and A[j] > x)\n    A[j + 1] ← A[j]      // ★\n    j ← j − 1\n  endwhile\n  A[j + 1] ← x\nendfor',o:['3 次','4 次','5 次','6 次'],a:1,e:'i=2：x=2，A[1]=4 > 2 → ★ 1 次 → {2,4,5,1}\ni=3：x=5，A[2]=4 > 5 否 → 0 次\ni=4：x=1，5、4、2 都 > 1 → ★ 3 次 → {1,2,4,5}\n合计 4 次。'},
+{d:7,t:'素数',q:'调用 isPrime(91) 时，函数在 k 为多少时返回？返回值是什么？',c:'○論理型: isPrime(整数型: n)\n  整数型: k ← 2\n  while (k × k ≤ n)\n    if (n mod k = 0)\n      return false\n    endif\n    k ← k + 1\n  endwhile\n  return true',o:['k = 3 时返回 false','k = 7 时返回 false','k = 10 时返回 true','k = 13 时返回 false'],a:1,e:'91 = 7 × 13。k 从 2 开始依次检查，2～6 都不能整除，k = 7 时 91 mod 7 = 0 → 返回 false。\n91 看起来像素数，是常见的陷阱。'},
+{d:7,t:'循环队列',q:'用要素数 5 的数组实现环形队列。执行 enqueue(10), enqueue(20), enqueue(30), enqueue(40), dequeue(), dequeue(), enqueue(50), enqueue(60) 后，Q[1] 的值是多少？',c:'整数型の配列: Q ← {0, 0, 0, 0, 0}\n整数型: head ← 1, tail ← 1   // tail: 下一个写入位置\n\n○enqueue(整数型: v)\n  Q[tail] ← v\n  tail ← (tail mod 5) + 1\n\n○整数型: dequeue()\n  整数型: v ← Q[head]\n  head ← (head mod 5) + 1\n  return v',o:['10','50','60','0'],a:2,e:'4 次 enqueue 后 Q = {10,20,30,40,0}，tail = 5。\n2 次 dequeue：head 变为 3（数组内容不清空）。\nenqueue(50)：Q[5]=50，tail = (5 mod 5)+1 = 1。\nenqueue(60)：Q[1]=60，tail = 2。\n所以 Q[1] = 60（覆盖了已出队的 10）。'},
+{d:7,t:'字符串',q:'执行后 c 的值是多少？',c:'文字列型: s ← "abracadabra"\n整数型: c ← 0\nfor (i を 1 から (s の文字数 − 1) まで 1 ずつ増やす)\n  if (s の i 文字目 = "a" and s の (i + 1) 文字目 = "b")\n    c ← c + 1\n  endif\nendfor',o:['1','2','3','5'],a:1,e:'统计 "ab" 出现的次数：a-b-r-a-c-a-d-a-b-r-a，第 1–2 字和第 8–9 字是 "ab"，共 2 次。\n5 是字母 a 的个数。'},
+{d:7,t:'二重循环',q:'执行后 c 的值是多少？',c:'整数型: c ← 0\nfor (i を 1 から 5 まで 1 ずつ増やす)\n  for (j を i から 5 まで 1 ずつ増やす)\n    if ((i + j) mod 2 = 0)\n      c ← c + 1\n    endif\n  endfor\nendfor',o:['6','9','10','15'],a:1,e:'统计 i ≤ j 且 i + j 为偶数的组合：\ni=1：j=1,3,5 → 3\ni=2：j=2,4 → 2\ni=3：j=3,5 → 2\ni=4：j=4 → 1\ni=5：j=5 → 1\n合计 9。15 是不加条件时内层循环的总次数。'},
+{d:7,t:'递归',q:'调用 p(5) 时，输出的顺序是哪一个？',c:'○p(整数型: n)\n  if (n > 0)\n    n を出力する\n    p(n − 2)\n    n を出力する\n  endif',o:['5 3 1 1 3 5','5 3 1','1 3 5 5 3 1','5 3 1 3 5'],a:0,e:'p(5)：输出 5 → 调用 p(3)：输出 3 → 调用 p(1)：输出 1 → 调用 p(−1) 什么都不做 → 输出 1 → 回到 p(3) 输出 3 → 回到 p(5) 输出 5。\n结果 5 3 1 1 3 5。'},
+{d:7,t:'可用率',q:'两台稼働率 0.9 的装置并联后，再与一台稼働率 0.95 的装置串联。整个系统的稼働率约为多少？',o:['0.81','0.94','0.95','0.99'],a:1,e:'并联部分：1 − 0.1 × 0.1 = 0.99。\n再串联：0.99 × 0.95 = 0.9405 ≈ 0.94。'},
+{d:7,t:'多媒体',q:'以 8 kHz 采样、每个样本 8 位进行量子化，录音 1 分钟（不压缩），数据量是多少？',o:['64 kB','480 kB','3,840 kB','60 kB'],a:1,e:'8,000 次/秒 × 8 位 × 60 秒 = 3,840,000 位 = 480,000 字节 = 480 kB。\n3,840 kB 是忘了把位换成字节（÷8）。'},
+{d:7,t:'安全',q:'员工发现自己的 PC 出现可疑弹窗，怀疑感染了恶意软件。最先应采取的行动是哪一个？',o:['继续工作，等下班后再处理','从网络断开（拔掉 LAN 线或关闭 Wi-Fi），并向信息系统部门报告','立即格式化硬盘重装系统','把可疑文件转发给同事一起确认'],a:1,e:'首先断开网络防止扩散，然后立即报告。自行格式化会丢失调查所需的证据；转发文件会扩大感染。'},
+{d:7,t:'安全',q:'新入社员的工作只需要查看客户名单。按照"最小权限原则"，对客户数据库应授予哪种权限？',o:['读取、写入、删除全部权限','只授予读取权限','与部门主管相同的权限','管理员权限，方便处理问题'],a:1,e:'最小権限の原則：只授予完成业务所必需的最低限度权限，以减少误操作和账号被盗用时的损害。'}
+];
+
+// ---------- countdown & today ----------
+var DAY_DATES = {1:'2026-12-18',2:'2026-12-19',3:'2026-12-20',4:'2026-12-21',5:'2026-12-22',6:'2026-12-23',7:'2026-12-24',8:'2026-12-25'};
+(function(){
+  var now = new Date(); var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var exam = new Date(2026, 11, 25);
+  var days = Math.round((exam - today) / 86400000);
+  var el = document.getElementById('countdown'), lab = document.getElementById('countdown-label');
+  if (days > 0) { el.textContent = 'あと ' + days + ' 日'; lab.textContent = '距 12/25 11:00 开考'; }
+  else if (days === 0) { el.textContent = '本日'; lab.textContent = '今天考试，加油！'; }
+  else { el.textContent = '終了'; lab.textContent = '考试日已过'; }
+  var ymd = today.getFullYear() + '-' + String(today.getMonth()+1).padStart(2,'0') + '-' + String(today.getDate()).padStart(2,'0');
+  var todayDay = null;
+  for (var k in DAY_DATES) if (DAY_DATES[k] === ymd) todayDay = +k;
+  document.querySelectorAll('#plan-grid .card').forEach(function(c){
+    var d = +c.getAttribute('data-day');
+    if (d === todayDay) c.classList.add('today');
+    else if (DAY_DATES[d] < ymd) c.classList.add('done');
+  });
+  if (todayDay) document.querySelectorAll('nav.side a[data-day="' + todayDay + '"]').forEach(function(a){ a.classList.add('today'); });
+  var lead = document.getElementById('plan-lead');
+  if (ymd < '2026-12-18') lead.textContent = '今天是准备日：先通读「得分策略」，把本页和原页面在电脑上打开好，明天（12/18）正式开始 D1。' + lead.textContent;
+})();
+
+// ---------- quiz engine ----------
+var STORE = 'fe-sprint-v1';
+var answers = {};
+try { answers = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch(e) { answers = {}; }
+function save(){ try { localStorage.setItem(STORE, JSON.stringify(answers)); } catch(e) {} }
+var KEYS = 'アイウエ';
+
+// stable per-question shuffle so the answer isn't always in the same slot
+function shuffled(q, qi){
+  var order = [0,1,2,3]; var seed = ((qi + 7) * 2654435761) >>> 0;
+  for (var i = 3; i > 0; i--) { seed ^= seed << 13; seed >>>= 0; seed ^= seed >> 17; seed ^= seed << 5; seed >>>= 0;
+    var j = seed % (i + 1), t = order[i]; order[i] = order[j]; order[j] = t; }
+  return order;
+}
+Q.forEach(function(q, i){ q.id = 'q' + i; q.order = shuffled(q, i); });
+
+function dayStats(d){
+  var qs = Q.filter(function(q){ return q.d === d; });
+  var done = 0, right = 0;
+  qs.forEach(function(q){ if (answers[q.id] !== undefined){ done++; if (answers[q.id] === q.a) right++; } });
+  return {n: qs.length, done: done, right: right};
+}
+function refreshStats(){
+  var tn = 0, td = 0, tr = 0;
+  [1,2,3,4,5,7].forEach(function(d){
+    var s = dayStats(d); tn += s.n; td += s.done; tr += s.right;
+    var card = document.querySelector('#plan-grid .card[data-day="' + d + '"] .stat');
+    if (card) card.textContent = s.done ? ('测验 ' + s.done + '/' + s.n + ' 已答 · 答对 ' + s.right) : ('测验 ' + s.n + ' 题 · 未开始');
+  });
+  document.getElementById('total-stat').textContent = '全部测验 ' + td + '/' + tn + ' · 答对 ' + tr;
+}
+
+document.querySelectorAll('.quiz').forEach(function(root){
+  var d = +root.getAttribute('data-day');
+  var qs = Q.filter(function(q){ return q.d === d; });
+  var onlyWrong = false;
+  var head = document.createElement('div'); head.className = 'qhead';
+  head.innerHTML = '<strong>D' + d + ' 测验 · ' + qs.length + ' 题　<span class="pt" style="font-weight:400;color:var(--muted);font-size:14px"></span></strong>' +
+    '<span><button type="button" class="btn ghost wrongbtn">只看错题</button> <button type="button" class="btn ghost redo">重做本日</button></span>' +
+    '<div class="progress"><i></i></div>';
+  root.appendChild(head);
+  var result = document.createElement('div'); result.className = 'card result'; root.appendChild(result);
+  var pt = head.querySelector('.pt'), bar = head.querySelector('.progress i');
+  var cards = [];
+
+  qs.forEach(function(q, idx){
+    var card = document.createElement('article'); card.className = 'q';
+    var meta = document.createElement('div'); meta.className = 'meta'; meta.textContent = '第 ' + (idx+1) + ' 题 · ' + q.t; card.appendChild(meta);
+    var h = document.createElement('h4'); h.textContent = q.q; card.appendChild(h);
+    if (q.c){ var pre = document.createElement('pre'); pre.textContent = q.c; card.appendChild(pre); }
+    var opts = document.createElement('div'); opts.className = 'opts'; card.appendChild(opts);
+    var ex = document.createElement('div'); ex.className = 'explain'; card.appendChild(ex);
+    var btns = q.order.map(function(orig, pos){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'opt';
+      var k = document.createElement('span'); k.className = 'k'; k.textContent = KEYS[pos];
+      b.appendChild(k); b.appendChild(document.createTextNode(q.o[orig]));
+      b.addEventListener('click', function(){
+        if (answers[q.id] !== undefined) return;
+        answers[q.id] = orig; save(); render(); update(); refreshStats();
+      });
+      opts.appendChild(b); return b;
+    });
+    function render(){
+      var ans = answers[q.id];
+      btns.forEach(function(b, pos){
+        var orig = q.order[pos];
+        b.classList.remove('right','wrong');
+        b.disabled = ans !== undefined;
+        if (ans === undefined) return;
+        if (orig === q.a) b.classList.add('right'); else if (orig === ans) b.classList.add('wrong');
+      });
+      if (ans === undefined){ ex.classList.remove('show'); ex.textContent = ''; return; }
+      ex.textContent = '';
+      var v = document.createElement('span'); v.className = 'verdict ' + (ans === q.a ? 'ok' : 'ng');
+      v.textContent = ans === q.a ? '✓ 答对了　' : '✗ 答错了（正确答案：' + KEYS[q.order.indexOf(q.a)] + '）　';
+      ex.appendChild(v); ex.appendChild(document.createTextNode('\n' + q.e)); ex.classList.add('show');
+    }
+    card._render = render; card._q = q;
+    render(); root.appendChild(card); cards.push(card);
+  });
+
+  function update(){
+    var s = dayStats(d);
+    pt.textContent = '已答 ' + s.done + ' / ' + s.n + ' · 答对 ' + s.right;
+    bar.style.width = (s.done / s.n * 100) + '%';
+    if (s.done === s.n){
+      var pct = Math.round(s.right / s.n * 100);
+      result.innerHTML = '';
+      var h3 = document.createElement('h3'); h3.style.margin = '0 0 6px'; h3.textContent = 'D' + d + ' 结果：' + s.right + ' / ' + s.n + '（' + pct + '%）'; result.appendChild(h3);
+      var p = document.createElement('p'); p.style.margin = '0';
+      p.textContent = pct >= 80 ? '这一块基本掌握了。下午去過去問道場刷同领域真题，练日文题面。' :
+                      pct >= 60 ? '在合格线附近。点「只看错题」逐题看解析，把对应知识点卡片再读一遍。' :
+                      '还不稳。先回到上面的知识点卡片重读，晚上再点「重做本日」做一遍。';
+      result.appendChild(p); result.classList.add('show');
+    } else result.classList.remove('show');
+    applyFilter();
+  }
+  function applyFilter(){
+    cards.forEach(function(c){
+      var a = answers[c._q.id];
+      c.style.display = (!onlyWrong || (a !== undefined && a !== c._q.a)) ? '' : 'none';
+    });
+  }
+  var wb = head.querySelector('.wrongbtn');
+  wb.addEventListener('click', function(){ onlyWrong = !onlyWrong; wb.classList.toggle('on', onlyWrong); wb.textContent = onlyWrong ? '显示全部' : '只看错题'; applyFilter(); });
+  head.querySelector('.redo').addEventListener('click', function(){
+    qs.forEach(function(q){ delete answers[q.id]; }); save();
+    cards.forEach(function(c){ c._render(); });
+    onlyWrong = false; wb.classList.remove('on'); wb.textContent = '只看错题';
+    update(); refreshStats(); head.scrollIntoView({block:'start'});
+  });
+  update();
+});
+refreshStats();
+</script>
+</body>
+</html>
